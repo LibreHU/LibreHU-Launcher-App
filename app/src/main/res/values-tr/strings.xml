@@ -225,6 +225,8 @@
     <string name="power_standby">Bekleme saati</string>
     <string name="power_reboot">Yeniden başlat</string>
     <string name="power_shutdown">Kapat</string>
+    <string name="power_recovery">Recovery\'ye yeniden başlat</string>
+    <string name="power_bootloader">Fastboot\'a yeniden başlat</string>
     <string name="power_mcu_reset">MCU üzerinden yeniden başlat</string>
     <string name="power_hint">Yeniden başlatma ve kapatma ayrıcalıklı kurulum ya da root gerektirir. Kontak açıkken MCU multimedya ünitesini yeniden açabilir.</string>
     <string name="power_confirm">Uygulamalarda kaydedilmemiş veriler kaybolur.</string>

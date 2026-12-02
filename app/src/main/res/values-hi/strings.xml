@@ -225,6 +225,8 @@
     <string name="power_standby">स्टैंडबाय घड़ी</string>
     <string name="power_reboot">रीस्टार्ट करें</string>
     <string name="power_shutdown">बंद करें</string>
+    <string name="power_recovery">रिकवरी में रीस्टार्ट करें</string>
+    <string name="power_bootloader">फास्टबूट में रीस्टार्ट करें</string>
     <string name="power_mcu_reset">MCU के ज़रिए रीस्टार्ट करें</string>
     <string name="power_hint">रीस्टार्ट और बंद करने के लिए विशेषाधिकार वाला इंस्टॉलेशन या रूट चाहिए। इग्निशन चालू हो तो MCU हेड यूनिट को फिर चालू कर सकता है।</string>
     <string name="power_confirm">ऐप में जो सहेजा नहीं गया, वह खो जाएगा।</string>

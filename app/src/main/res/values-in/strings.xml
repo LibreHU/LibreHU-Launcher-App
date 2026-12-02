@@ -225,6 +225,8 @@
     <string name="power_standby">Jam siaga</string>
     <string name="power_reboot">Mulai ulang</string>
     <string name="power_shutdown">Matikan</string>
+    <string name="power_recovery">Mulai ulang ke recovery</string>
+    <string name="power_bootloader">Mulai ulang ke fastboot</string>
     <string name="power_mcu_reset">Mulai ulang lewat MCU</string>
     <string name="power_hint">Mulai ulang dan mematikan memerlukan instalasi istimewa atau root. Saat kontak menyala, MCU bisa menyalakan kembali head unit.</string>
     <string name="power_confirm">Data yang belum disimpan di aplikasi akan hilang.</string>

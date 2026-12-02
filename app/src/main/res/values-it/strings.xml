@@ -225,6 +225,8 @@
     <string name="power_standby">Orologio di standby</string>
     <string name="power_reboot">Riavvia</string>
     <string name="power_shutdown">Spegni</string>
+    <string name="power_recovery">Riavvia in recovery</string>
+    <string name="power_bootloader">Riavvia in fastboot</string>
     <string name="power_mcu_reset">Riavvia tramite la MCU</string>
     <string name="power_hint">Riavviare e spegnere richiedono un\'installazione privilegiata o il root. Con il quadro acceso, la MCU può riaccendere l\'autoradio.</string>
     <string name="power_confirm">Ciò che non è salvato nelle app va perso.</string>

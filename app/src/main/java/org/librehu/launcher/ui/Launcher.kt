@@ -300,6 +300,8 @@ fun LauncherScreen(
                         when (choice) {
                             PowerChoice.SHUTDOWN -> R.string.power_shutdown
                             PowerChoice.MCU_RESET -> R.string.power_mcu_reset
+                            PowerChoice.RECOVERY -> R.string.power_recovery
+                            PowerChoice.BOOTLOADER -> R.string.power_bootloader
                             else -> R.string.power_reboot
                         },
                     ),

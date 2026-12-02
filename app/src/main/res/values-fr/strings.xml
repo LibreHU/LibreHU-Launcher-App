@@ -224,6 +224,8 @@
     <string name="power_standby">Horloge de veille</string>
     <string name="power_reboot">Redémarrer</string>
     <string name="power_shutdown">Éteindre</string>
+    <string name="power_recovery">Redémarrer en recovery</string>
+    <string name="power_bootloader">Redémarrer en fastboot</string>
     <string name="power_mcu_reset">Redémarrer via le MCU</string>
     <string name="power_hint">Redémarrer et éteindre demandent une installation privilégiée ou le root. Contact mis, le MCU peut rallumer l\'autoradio.</string>
     <string name="power_confirm">Ce qui n\'est pas enregistré dans les applis est perdu.</string>

@@ -225,6 +225,8 @@
     <string name="power_standby">대기 시계</string>
     <string name="power_reboot">다시 시작</string>
     <string name="power_shutdown">전원 끄기</string>
+    <string name="power_recovery">복구 모드로 다시 시작</string>
+    <string name="power_bootloader">패스트부트로 다시 시작</string>
     <string name="power_mcu_reset">MCU로 다시 시작</string>
     <string name="power_hint">다시 시작과 전원 끄기에는 권한 있는 설치나 루트가 필요합니다. 시동이 켜져 있으면 MCU가 헤드 유닛을 다시 켤 수 있습니다.</string>
     <string name="power_confirm">앱에 저장되지 않은 내용은 사라집니다.</string>

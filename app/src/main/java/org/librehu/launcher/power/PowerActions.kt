@@ -15,14 +15,26 @@ object PowerActions {
     private const val ACTION_REQUEST_SHUTDOWN = "com.android.internal.intent.action.REQUEST_SHUTDOWN"
     private const val EXTRA_KEY_CONFIRM = "android.intent.extra.KEY_CONFIRM"
 
-    fun reboot(context: Context): Boolean {
+    fun reboot(context: Context): Boolean = reboot(context, null)
+
+    /** Restart into TWRP / the stock recovery. */
+    fun rebootRecovery(context: Context): Boolean = reboot(context, "recovery")
+
+    /** Restart into the bootloader (fastboot). */
+    fun rebootBootloader(context: Context): Boolean = reboot(context, "bootloader")
+
+    /** [reason] is the argument of `reboot`: null (normal restart), "recovery" or "bootloader". */
+    private fun reboot(
+        context: Context,
+        reason: String?,
+    ): Boolean {
         try {
-            context.getSystemService(PowerManager::class.java).reboot(null)
+            context.getSystemService(PowerManager::class.java).reboot(reason)
             return true
         } catch (e: SecurityException) {
-            Log.i(TAG, "reboot: ${e.message}")
+            Log.i(TAG, "reboot $reason: ${e.message}")
         }
-        return root("svc power reboot || reboot")
+        return root(if (reason == null) "svc power reboot || reboot" else "svc power reboot $reason || reboot $reason")
     }
 
     fun shutdown(context: Context): Boolean {

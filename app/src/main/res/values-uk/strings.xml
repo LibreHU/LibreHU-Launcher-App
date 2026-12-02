@@ -225,6 +225,8 @@
     <string name="power_standby">Годинник у режимі очікування</string>
     <string name="power_reboot">Перезапустити</string>
     <string name="power_shutdown">Вимкнути</string>
+    <string name="power_recovery">Перезапустити в recovery</string>
+    <string name="power_bootloader">Перезапустити в fastboot</string>
     <string name="power_mcu_reset">Перезапустити через MCU</string>
     <string name="power_hint">Для перезапуску й вимкнення потрібне привілейоване встановлення або root. Із увімкненим запалюванням MCU може знову ввімкнути магнітолу.</string>
     <string name="power_confirm">Незбережені дані в застосунках буде втрачено.</string>

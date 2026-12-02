@@ -224,6 +224,8 @@
     <string name="power_standby">Standby clock</string>
     <string name="power_reboot">Restart</string>
     <string name="power_shutdown">Shut down</string>
+    <string name="power_recovery">Restart to recovery</string>
+    <string name="power_bootloader">Restart to fastboot</string>
     <string name="power_mcu_reset">Restart through the MCU</string>
     <string name="power_hint">Restart and shut down need a privileged install or root. With the ignition on, the MCU may power the head unit back on.</string>
     <string name="power_confirm">Unsaved data in the apps is lost.</string>

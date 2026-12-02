@@ -225,6 +225,8 @@
     <string name="power_standby">Relógio de repouso</string>
     <string name="power_reboot">Reiniciar</string>
     <string name="power_shutdown">Desligar</string>
+    <string name="power_recovery">Reiniciar para recovery</string>
+    <string name="power_bootloader">Reiniciar para fastboot</string>
     <string name="power_mcu_reset">Reiniciar através da MCU</string>
     <string name="power_hint">Reiniciar e desligar requerem uma instalação privilegiada ou root. Com a ignição ligada, a MCU pode voltar a ligar o autorrádio.</string>
     <string name="power_confirm">O que não estiver guardado nas apps perde-se.</string>

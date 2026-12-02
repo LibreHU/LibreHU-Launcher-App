@@ -23,6 +23,8 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.SettingsBackupRestore
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.SignalCellularConnectedNoInternet0Bar
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -216,7 +218,7 @@ fun GpsStatusView(onAskPermission: () -> Unit) {
 /** Permission of [GpsStatusView]. */
 val GPS_PERMISSIONS = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
 
-enum class PowerChoice { LOCK, STANDBY, REBOOT, SHUTDOWN, MCU_RESET }
+enum class PowerChoice { LOCK, STANDBY, REBOOT, SHUTDOWN, MCU_RESET, RECOVERY, BOOTLOADER }
 
 /** Power menu: lock, standby clock, restart, shut down, restart through the MCU (when the head unit can). */
 @Composable
@@ -241,6 +243,8 @@ fun PowerMenu(
                         Triple(PowerChoice.STANDBY, R.string.power_standby, Icons.Default.Bedtime),
                         Triple(PowerChoice.REBOOT, R.string.power_reboot, Icons.Default.RestartAlt),
                         Triple(PowerChoice.SHUTDOWN, R.string.power_shutdown, Icons.Default.PowerSettingsNew),
+                        Triple(PowerChoice.RECOVERY, R.string.power_recovery, Icons.Default.SettingsBackupRestore),
+                        Triple(PowerChoice.BOOTLOADER, R.string.power_bootloader, Icons.Default.Terminal),
                         if (mcuReset) Triple(PowerChoice.MCU_RESET, R.string.power_mcu_reset, Icons.Default.Memory) else null,
                     )
                 for ((choice, label, icon) in items) {

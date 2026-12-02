@@ -225,6 +225,8 @@
     <string name="power_standby">Stand-byklok</string>
     <string name="power_reboot">Opnieuw opstarten</string>
     <string name="power_shutdown">Uitschakelen</string>
+    <string name="power_recovery">Opnieuw opstarten naar recovery</string>
+    <string name="power_bootloader">Opnieuw opstarten naar fastboot</string>
     <string name="power_mcu_reset">Opnieuw opstarten via de MCU</string>
     <string name="power_hint">Opnieuw opstarten en uitschakelen vragen een installatie als systeemapp met rechten of root. Met het contact aan kan de MCU de autoradio weer inschakelen.</string>
     <string name="power_confirm">Wat niet is opgeslagen in de apps, gaat verloren.</string>
