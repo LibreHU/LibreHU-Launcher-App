@@ -405,6 +405,14 @@ class MainActivity : ComponentActivity() {
                     PowerActions.shutdown(this)
                 }
 
+                PowerChoice.RECOVERY -> {
+                    PowerActions.rebootRecovery(this)
+                }
+
+                PowerChoice.BOOTLOADER -> {
+                    PowerActions.rebootBootloader(this)
+                }
+
                 PowerChoice.MCU_RESET -> {
                     headUnit.resetSoc()
                 }

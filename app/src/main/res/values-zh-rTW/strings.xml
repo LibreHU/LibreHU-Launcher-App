@@ -225,6 +225,8 @@
     <string name="power_standby">待機時鐘</string>
     <string name="power_reboot">重新啟動</string>
     <string name="power_shutdown">關機</string>
+    <string name="power_recovery">重新啟動至 recovery</string>
+    <string name="power_bootloader">重新啟動至 fastboot</string>
     <string name="power_mcu_reset">透過 MCU 重新啟動</string>
     <string name="power_hint">重新啟動和關機需要特權安裝或 root。點火開啟時，MCU 可能會重新開啟車機。</string>
     <string name="power_confirm">應用程式中未儲存的內容將會遺失。</string>

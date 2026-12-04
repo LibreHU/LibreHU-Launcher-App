@@ -225,6 +225,8 @@
     <string name="power_standby">Relógio de espera</string>
     <string name="power_reboot">Reiniciar</string>
     <string name="power_shutdown">Desligar</string>
+    <string name="power_recovery">Reiniciar no recovery</string>
+    <string name="power_bootloader">Reiniciar no fastboot</string>
     <string name="power_mcu_reset">Reiniciar pela MCU</string>
     <string name="power_hint">Reiniciar e desligar exigem uma instalação privilegiada ou root. Com a ignição ligada, a MCU pode religar a central multimídia.</string>
     <string name="power_confirm">O que não estiver salvo nos apps será perdido.</string>

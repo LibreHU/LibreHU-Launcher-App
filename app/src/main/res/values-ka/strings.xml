@@ -225,6 +225,8 @@
     <string name="power_standby">ლოდინის საათი</string>
     <string name="power_reboot">გადატვირთვა</string>
     <string name="power_shutdown">გამორთვა</string>
+    <string name="power_recovery">გადატვირთვა recovery-ში</string>
+    <string name="power_bootloader">გადატვირთვა fastboot-ში</string>
     <string name="power_mcu_reset">გადატვირთვა MCU-ით</string>
     <string name="power_hint">გადატვირთვასა და გამორთვას პრივილეგირებული დაყენება ან root სჭირდება. ანთების ჩართვისას MCU-მ შეიძლება მაგნიტოლა ისევ ჩართოს.</string>
     <string name="power_confirm">აპებში შეუნახავი მონაცემები დაიკარგება.</string>

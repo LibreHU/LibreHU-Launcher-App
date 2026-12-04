@@ -225,6 +225,8 @@
     <string name="power_standby">Đồng hồ chờ</string>
     <string name="power_reboot">Khởi động lại</string>
     <string name="power_shutdown">Tắt máy</string>
+    <string name="power_recovery">Khởi động lại vào recovery</string>
+    <string name="power_bootloader">Khởi động lại vào fastboot</string>
     <string name="power_mcu_reset">Khởi động lại qua MCU</string>
     <string name="power_hint">Khởi động lại và tắt máy cần cài đặt đặc quyền hoặc root. Khi bật khóa điện, MCU có thể bật lại màn hình ô tô.</string>
     <string name="power_confirm">Dữ liệu chưa lưu trong các ứng dụng sẽ bị mất.</string>

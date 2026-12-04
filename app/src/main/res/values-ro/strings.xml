@@ -225,6 +225,8 @@
     <string name="power_standby">Ceas în așteptare</string>
     <string name="power_reboot">Repornește</string>
     <string name="power_shutdown">Oprește</string>
+    <string name="power_recovery">Repornește în recovery</string>
+    <string name="power_bootloader">Repornește în fastboot</string>
     <string name="power_mcu_reset">Repornește prin MCU</string>
     <string name="power_hint">Repornirea și oprirea necesită o instalare privilegiată sau root. Cu contactul pus, MCU poate reporni unitatea multimedia.</string>
     <string name="power_confirm">Ce nu e salvat în aplicații se pierde.</string>

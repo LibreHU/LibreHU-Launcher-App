@@ -225,6 +225,8 @@
     <string name="power_standby">Часы в режиме ожидания</string>
     <string name="power_reboot">Перезагрузить</string>
     <string name="power_shutdown">Выключить</string>
+    <string name="power_recovery">Перезагрузить в recovery</string>
+    <string name="power_bootloader">Перезагрузить в fastboot</string>
     <string name="power_mcu_reset">Перезагрузить через MCU</string>
     <string name="power_hint">Для перезагрузки и выключения нужна привилегированная установка или root. При включённом зажигании MCU может снова включить магнитолу.</string>
     <string name="power_confirm">Несохранённые данные в приложениях будут потеряны.</string>

@@ -225,6 +225,8 @@
     <string name="power_standby">Hodiny v pohotovosti</string>
     <string name="power_reboot">Restartovat</string>
     <string name="power_shutdown">Vypnout</string>
+    <string name="power_recovery">Restartovat do recovery</string>
+    <string name="power_bootloader">Restartovat do fastboot</string>
     <string name="power_mcu_reset">Restartovat přes MCU</string>
     <string name="power_hint">Restart a vypnutí vyžadují privilegovanou instalaci nebo root. Se zapnutým zapalováním může MCU autorádio znovu zapnout.</string>
     <string name="power_confirm">Co není v aplikacích uloženo, bude ztraceno.</string>

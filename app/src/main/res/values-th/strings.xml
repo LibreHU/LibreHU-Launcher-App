@@ -225,6 +225,8 @@
     <string name="power_standby">นาฬิกาสแตนด์บาย</string>
     <string name="power_reboot">รีสตาร์ท</string>
     <string name="power_shutdown">ปิดเครื่อง</string>
+    <string name="power_recovery">รีสตาร์ทเข้าโหมด recovery</string>
+    <string name="power_bootloader">รีสตาร์ทเข้าโหมด fastboot</string>
     <string name="power_mcu_reset">รีสตาร์ทผ่าน MCU</string>
     <string name="power_hint">การรีสตาร์ทและปิดเครื่องต้องติดตั้งแบบมีสิทธิ์พิเศษหรือรูท เมื่อสตาร์ทรถอยู่ MCU อาจเปิดจอติดรถยนต์ขึ้นมาใหม่</string>
     <string name="power_confirm">ข้อมูลที่ยังไม่ได้บันทึกในแอปจะหายไป</string>
