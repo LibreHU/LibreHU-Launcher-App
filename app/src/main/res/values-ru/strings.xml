@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Russian translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Launcher</string>
+    <string name="app_name">LibreHU Launcher Beta</string>
     <string name="home">Панель</string>
     <string name="all_apps">Все приложения</string>
     <string name="volume_up">Громкость +</string>

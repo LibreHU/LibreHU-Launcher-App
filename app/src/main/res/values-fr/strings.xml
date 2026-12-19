@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Lanceur LibreHU</string>
+    <string name="app_name">Lanceur LibreHU Beta</string>
     <string name="home">Tableau de bord</string>
     <string name="all_apps">Toutes les applis</string>
     <string name="volume_up">Volume +</string>
