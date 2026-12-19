@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Italian translation (LibreHU). Corrections welcome: https://github.com/LibreHU -->
 <resources>
-    <string name="app_name">LibreHU Launcher</string>
+    <string name="app_name">LibreHU Launcher Beta</string>
     <string name="home">Cruscotto</string>
     <string name="all_apps">Tutte le app</string>
     <string name="volume_up">Volume su</string>
