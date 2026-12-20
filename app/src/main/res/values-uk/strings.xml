@@ -748,4 +748,9 @@
     <string name="ambient_music">Музика</string>
     <string name="styled_on">УВІМК</string>
     <string name="styled_off">ВИМК</string>
+    <string name="volume_panel">Гучність</string>
+    <string name="bar_volume_off">Приховані</string>
+    <string name="bar_volume_pair">− і +</string>
+    <string name="bar_volume_single">Одна кнопка</string>
+    <string name="bar_volume_single_hint">Одна кнопка на панелі відкриває вікно гучності (повзунок, − і +)</string>
 </resources>

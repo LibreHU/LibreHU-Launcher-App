@@ -748,4 +748,9 @@
     <string name="ambient_music">Müzik</string>
     <string name="styled_on">AÇIK</string>
     <string name="styled_off">KAPALI</string>
+    <string name="volume_panel">Ses</string>
+    <string name="bar_volume_off">Gizli</string>
+    <string name="bar_volume_pair">− ve +</string>
+    <string name="bar_volume_single">Tek düğme</string>
+    <string name="bar_volume_single_hint">Çubuktaki tek düğme ses panelini açar (kaydırıcı, − ve +)</string>
 </resources>

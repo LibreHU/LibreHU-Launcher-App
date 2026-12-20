@@ -287,6 +287,7 @@ fun LauncherScreen(
     if (controlCenter.value) {
         ControlCenter(themeController, theme, actions, onPowerMenu = ::showPowerMenu) { controlCenter.value = false }
     }
+    if (volumePanel.value) VolumePanel(actions) { volumePanel.value = false }
     menuFor?.let { app -> AppMenu(app, app.key in pins, app.key in look.hiddenApps, actions) { menuFor = null } }
     if (powerMenu.value) {
         PowerMenu(actions.canResetSoc(), onDismiss = { powerMenu.value = false }) { choice ->
@@ -369,7 +370,9 @@ private fun Rail(
         }
         RailButton(Icons.Default.Apps, R.string.all_apps, selected = screen == Screen.APPS) { actions.show(Screen.APPS) }
         if (sos.onRail) SosButton(sos.longPress, 76, actions.sos)
-        if (look.showVolume) {
+        if (look.showVolume && look.volumeSingle) {
+            SmallRailButton(Icons.AutoMirrored.Filled.VolumeUp, R.string.volume_panel) { volumePanel.value = true }
+        } else if (look.showVolume) {
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 SmallRailButton(Icons.AutoMirrored.Filled.VolumeDown, R.string.volume_down, RAIL_HALF, actions.volumeDown)
                 SmallRailButton(Icons.AutoMirrored.Filled.VolumeUp, R.string.volume_up, RAIL_HALF, actions.volumeUp)
@@ -425,7 +428,9 @@ private fun BottomRail(
         }
         RailButton(Icons.Default.Apps, R.string.all_apps, selected = screen == Screen.APPS) { actions.show(Screen.APPS) }
         if (sos.onRail) SosButton(sos.longPress, 76, actions.sos)
-        if (look.showVolume) {
+        if (look.showVolume && look.volumeSingle) {
+            SmallRailButton(Icons.AutoMirrored.Filled.VolumeUp, R.string.volume_panel) { volumePanel.value = true }
+        } else if (look.showVolume) {
             SmallRailButton(Icons.AutoMirrored.Filled.VolumeDown, R.string.volume_down, onClick = actions.volumeDown)
             SmallRailButton(Icons.AutoMirrored.Filled.VolumeUp, R.string.volume_up, onClick = actions.volumeUp)
         }
@@ -467,6 +472,9 @@ private val powerMenu = mutableStateOf(false)
 
 /** Control center visible (touch on the rail clock). */
 private val controlCenter = mutableStateOf(false)
+
+/** The volume panel of the single rail volume button. */
+private val volumePanel = mutableStateOf(false)
 
 /** Opens the power menu (front panel touch key through org.librehu.action.POWER_MENU). */
 fun showPowerMenu() {

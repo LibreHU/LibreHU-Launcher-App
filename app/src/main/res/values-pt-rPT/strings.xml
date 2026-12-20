@@ -748,4 +748,9 @@
     <string name="ambient_music">Música</string>
     <string name="styled_on">LIG</string>
     <string name="styled_off">DESL</string>
+    <string name="volume_panel">Volume</string>
+    <string name="bar_volume_off">Ocultos</string>
+    <string name="bar_volume_pair">− e +</string>
+    <string name="bar_volume_single">Um botão</string>
+    <string name="bar_volume_single_hint">Um único botão na barra abre o painel de volume (cursor, − e +)</string>
 </resources>

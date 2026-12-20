@@ -748,4 +748,9 @@
     <string name="ambient_music">Musik</string>
     <string name="styled_on">NYALA</string>
     <string name="styled_off">MATI</string>
+    <string name="volume_panel">Volume</string>
+    <string name="bar_volume_off">Disembunyikan</string>
+    <string name="bar_volume_pair">− dan +</string>
+    <string name="bar_volume_single">Satu tombol</string>
+    <string name="bar_volume_single_hint">Satu tombol di bilah membuka panel volume (penggeser, − dan +)</string>
 </resources>

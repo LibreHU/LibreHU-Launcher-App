@@ -748,4 +748,9 @@
     <string name="ambient_music">Hudba</string>
     <string name="styled_on">ZAP</string>
     <string name="styled_off">VYP</string>
+    <string name="volume_panel">Hlasitost</string>
+    <string name="bar_volume_off">Skryté</string>
+    <string name="bar_volume_pair">− a +</string>
+    <string name="bar_volume_single">Jedno tlačítko</string>
+    <string name="bar_volume_single_hint">Jedno tlačítko na liště otevře panel hlasitosti (posuvník, − a +)</string>
 </resources>

@@ -748,4 +748,9 @@
     <string name="ambient_music">음악</string>
     <string name="styled_on">켬</string>
     <string name="styled_off">끔</string>
+    <string name="volume_panel">볼륨</string>
+    <string name="bar_volume_off">숨김</string>
+    <string name="bar_volume_pair">− 및 +</string>
+    <string name="bar_volume_single">버튼 하나</string>
+    <string name="bar_volume_single_hint">막대의 버튼 하나로 볼륨 패널(슬라이더, − 및 +)을 엽니다</string>
 </resources>

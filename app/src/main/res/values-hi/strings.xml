@@ -748,4 +748,9 @@
     <string name="ambient_music">संगीत</string>
     <string name="styled_on">चालू</string>
     <string name="styled_off">बंद</string>
+    <string name="volume_panel">वॉल्यूम</string>
+    <string name="bar_volume_off">छिपे हुए</string>
+    <string name="bar_volume_pair">− और +</string>
+    <string name="bar_volume_single">एक बटन</string>
+    <string name="bar_volume_single_hint">बार पर एक बटन वॉल्यूम पैनल खोलता है (स्लाइडर, − और +)</string>
 </resources>
