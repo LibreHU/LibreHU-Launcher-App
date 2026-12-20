@@ -749,4 +749,9 @@
     <string name="ambient_music">Music</string>
     <string name="styled_on">ON</string>
     <string name="styled_off">OFF</string>
+    <string name="volume_panel">Volume</string>
+    <string name="bar_volume_off">Hidden</string>
+    <string name="bar_volume_pair">− and +</string>
+    <string name="bar_volume_single">One button</string>
+    <string name="bar_volume_single_hint">One button on the rail opens the volume panel (slider, − and +)</string>
 </resources>

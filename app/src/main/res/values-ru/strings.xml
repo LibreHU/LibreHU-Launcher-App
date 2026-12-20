@@ -748,4 +748,9 @@
     <string name="ambient_music">Музыка</string>
     <string name="styled_on">ВКЛ</string>
     <string name="styled_off">ВЫКЛ</string>
+    <string name="volume_panel">Громкость</string>
+    <string name="bar_volume_off">Скрыты</string>
+    <string name="bar_volume_pair">− и +</string>
+    <string name="bar_volume_single">Одна кнопка</string>
+    <string name="bar_volume_single_hint">Одна кнопка на панели открывает окно громкости (ползунок, − и +)</string>
 </resources>

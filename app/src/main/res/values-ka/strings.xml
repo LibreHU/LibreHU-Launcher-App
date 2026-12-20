@@ -748,4 +748,9 @@
     <string name="ambient_music">მუსიკა</string>
     <string name="styled_on">ჩართ.</string>
     <string name="styled_off">გამ.</string>
+    <string name="volume_panel">ხმა</string>
+    <string name="bar_volume_off">დამალული</string>
+    <string name="bar_volume_pair">− და +</string>
+    <string name="bar_volume_single">ერთი ღილაკი</string>
+    <string name="bar_volume_single_hint">ზოლზე ერთი ღილაკი ხმის პანელს ხსნის (სლაიდერი, − და +)</string>
 </resources>

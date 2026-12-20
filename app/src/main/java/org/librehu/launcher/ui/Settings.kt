@@ -347,9 +347,17 @@ fun LookSettings(
         SettingSwitch(stringResource(R.string.bar_power), stringResource(R.string.bar_power_hint), s.showPower) { on ->
             actions.setTheme { it.copy(showPower = on) }
         }
-        SettingSwitch(stringResource(R.string.bar_volume), stringResource(R.string.bar_volume_hint), s.showVolume) { on ->
-            actions.setTheme { it.copy(showVolume = on) }
-        }
+        // Volume buttons: hidden, - and +, or one button opening the volume panel (asked 20/12/2026).
+        SettingSection(stringResource(R.string.bar_volume))
+        SettingChoices(
+            listOf(
+                0 to stringResource(R.string.bar_volume_off),
+                1 to stringResource(R.string.bar_volume_pair),
+                2 to stringResource(R.string.bar_volume_single),
+            ),
+            if (!s.showVolume) 0 else if (s.volumeSingle) 2 else 1,
+        ) { v -> actions.setTheme { it.copy(showVolume = v != 0, volumeSingle = v == 2) } }
+        SettingHint(stringResource(if (s.showVolume && s.volumeSingle) R.string.bar_volume_single_hint else R.string.bar_volume_hint))
 
         SettingSwitch(stringResource(R.string.themed_icons), stringResource(R.string.themed_icons_hint), s.themedIcons) { on ->
             actions.setTheme { it.copy(themedIcons = on) }

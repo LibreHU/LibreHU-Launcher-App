@@ -748,4 +748,9 @@
     <string name="ambient_music">เพลง</string>
     <string name="styled_on">เปิด</string>
     <string name="styled_off">ปิด</string>
+    <string name="volume_panel">ระดับเสียง</string>
+    <string name="bar_volume_off">ซ่อน</string>
+    <string name="bar_volume_pair">− และ +</string>
+    <string name="bar_volume_single">ปุ่มเดียว</string>
+    <string name="bar_volume_single_hint">ปุ่มเดียวบนแถบเปิดแผงระดับเสียง (แถบเลื่อน, − และ +)</string>
 </resources>

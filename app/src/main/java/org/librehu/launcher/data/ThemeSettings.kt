@@ -147,6 +147,8 @@ data class ThemeSettings(
     val showPower: Boolean = true,
     /** Volume - / + buttons on the rail (hidden when the car has its own keys). */
     val showVolume: Boolean = true,
+    /** One volume button on the rail, opening the volume panel, instead of - / +. */
+    val volumeSingle: Boolean = false,
     /** App drawer: icon size (dp), labels, order, search field, hidden apps (keys). */
     val drawerIconSize: Int = 72,
     val drawerLabels: Boolean = true,
@@ -223,6 +225,7 @@ class ThemeStore private constructor(
             .putBoolean("show_gps", s.showGps)
             .putBoolean("show_power", s.showPower)
             .putBoolean("show_volume", s.showVolume)
+            .putBoolean("volume_single", s.volumeSingle)
             .putInt("drawer_icon", s.drawerIconSize)
             .putBoolean("drawer_labels", s.drawerLabels)
             .putString("drawer_sort", s.drawerSort.name)
@@ -453,6 +456,7 @@ class ThemeStore private constructor(
             showGps = prefs.getBoolean("show_gps", true),
             showPower = prefs.getBoolean("show_power", true),
             showVolume = prefs.getBoolean("show_volume", true),
+            volumeSingle = prefs.getBoolean("volume_single", false),
             drawerIconSize = prefs.getInt("drawer_icon", 72),
             drawerLabels = prefs.getBoolean("drawer_labels", true),
             drawerSort = runCatching { DrawerSort.valueOf(prefs.getString("drawer_sort", null)!!) }.getOrDefault(DrawerSort.NAME),
