@@ -20,9 +20,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -103,6 +105,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -112,8 +115,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import java.text.DateFormat
-import java.util.Date
 import kotlinx.coroutines.delay
 import org.librehu.launcher.R
 import org.librehu.launcher.data.AaState
@@ -134,6 +135,8 @@ import org.librehu.launcher.sos.SosActivity
 import org.librehu.launcher.sos.SosSettings
 import org.librehu.launcher.sos.SosStore
 import org.librehu.launcher.tpms.TpmsManager
+import java.text.DateFormat
+import java.util.Date
 
 enum class Screen { HOME, APPS, SETTINGS, TPMS, OBD, SETUP, MEDIA, MENU }
 
@@ -310,7 +313,18 @@ fun LauncherScreen(
                 TextButton(onClick = {
                     confirmPower = null
                     actions.power(choice)
-                }) { Text(stringResource(R.string.power_do)) }
+                }) {
+                    Text(
+                        stringResource(
+                            when (choice) {
+                                PowerChoice.SHUTDOWN -> R.string.power_shutdown
+                                PowerChoice.MCU_RESET -> R.string.power_mcu_reset
+                                else -> R.string.power_reboot
+                            },
+                        ),
+                        color = if (choice == PowerChoice.SHUTDOWN) androidx.compose.material3.MaterialTheme.colorScheme.error else androidx.compose.ui.graphics.Color.Unspecified,
+                    )
+                }
             },
             dismissButton = { TextButton(onClick = { confirmPower = null }) { Text(stringResource(R.string.cancel)) } },
         )
@@ -337,15 +351,15 @@ private fun Rail(
                     railBackground(look),
                     if (look.rightHandDrive) RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp) else RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp),
                 )
-                .padding(vertical = 12.dp),
+                .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         RailButton(Icons.Default.Dashboard, R.string.home, selected = screen == Screen.HOME) { actions.show(Screen.HOME) }
         LazyColumn(
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             items(pinned, key = { it.key }) { app ->
                 AppIcon(app, size = 64, onLongClick = { onMenu(app) }) {
@@ -354,18 +368,18 @@ private fun Rail(
             }
         }
         RailButton(Icons.Default.Apps, R.string.all_apps, selected = screen == Screen.APPS) { actions.show(Screen.APPS) }
-        if (sos.onRail) SosButton(sos.longPress, 56, actions.sos)
+        if (sos.onRail) SosButton(sos.longPress, 76, actions.sos)
         if (look.showVolume) {
-            Row {
-                SmallRailButton(Icons.AutoMirrored.Filled.VolumeDown, R.string.volume_down, actions.volumeDown)
-                SmallRailButton(Icons.AutoMirrored.Filled.VolumeUp, R.string.volume_up, actions.volumeUp)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                SmallRailButton(Icons.AutoMirrored.Filled.VolumeDown, R.string.volume_down, RAIL_HALF, actions.volumeDown)
+                SmallRailButton(Icons.AutoMirrored.Filled.VolumeUp, R.string.volume_up, RAIL_HALF, actions.volumeUp)
             }
         }
         if (look.showPhoneStatus) PhoneStatusView(compact = true, label = look.phoneLabel, batteryPercent = look.phoneBatteryPercent)
         if (look.showGps || look.showPower) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (look.showGps) GpsStatusView { actions.requestPermissions(GPS_PERMISSIONS) }
-                if (look.showPower) SmallRailButton(Icons.Default.PowerSettingsNew, R.string.power_title) { powerMenu.value = true }
+                if (look.showPower) SmallRailButton(Icons.Default.PowerSettingsNew, R.string.power_title, RAIL_HALF) { powerMenu.value = true }
             }
         }
         LimitChip()
@@ -410,10 +424,10 @@ private fun BottomRail(
             }
         }
         RailButton(Icons.Default.Apps, R.string.all_apps, selected = screen == Screen.APPS) { actions.show(Screen.APPS) }
-        if (sos.onRail) SosButton(sos.longPress, 56, actions.sos)
+        if (sos.onRail) SosButton(sos.longPress, 76, actions.sos)
         if (look.showVolume) {
-            SmallRailButton(Icons.AutoMirrored.Filled.VolumeDown, R.string.volume_down, actions.volumeDown)
-            SmallRailButton(Icons.AutoMirrored.Filled.VolumeUp, R.string.volume_up, actions.volumeUp)
+            SmallRailButton(Icons.AutoMirrored.Filled.VolumeDown, R.string.volume_down, onClick = actions.volumeDown)
+            SmallRailButton(Icons.AutoMirrored.Filled.VolumeUp, R.string.volume_up, onClick = actions.volumeUp)
         }
         if (look.showPhoneStatus) PhoneStatusView(compact = false, label = look.phoneLabel, batteryPercent = look.phoneBatteryPercent)
         if (look.showGps) GpsStatusView { actions.requestPermissions(GPS_PERMISSIONS) }
@@ -507,11 +521,20 @@ private fun Clock(
         color = CarColors.Text,
         fontSize = 22.sp,
         fontWeight = FontWeight.Medium,
+        textAlign = TextAlign.Center,
         modifier =
             Modifier
+                .heightIn(min = CAR_TARGET)
                 .clip(RoundedCornerShape(12.dp))
-                .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-                .padding(horizontal = 6.dp, vertical = 4.dp),
+                .carFocus(RoundedCornerShape(12.dp))
+                .combinedClickable(
+                    onClickLabel = stringResource(R.string.control_center_open),
+                    onLongClickLabel = stringResource(R.string.standby_open),
+                    role = Role.Button,
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                ).padding(horizontal = 6.dp, vertical = 4.dp)
+                .wrapContentHeight(Alignment.CenterVertically),
     )
 }
 
@@ -522,34 +545,46 @@ private fun RailButton(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
+    // 76 dp to touch, the 64 dp disc drawn inside (audit 05/12: 64 dp).
     Box(
         modifier =
             Modifier
-                .size(64.dp)
+                .size(CAR_TARGET)
                 .clip(CircleShape)
-                .background(if (selected) CarColors.Accent else CarColors.SurfaceHigh)
-                .clickable(onClick = onClick),
+                .carFocus(CircleShape)
+                .carSelected(selected)
+                .clickable(role = Role.Tab, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, stringResource(label), tint = if (selected) CarColors.OnAccent else CarColors.Text, modifier = Modifier.size(32.dp))
+        Box(
+            Modifier.size(64.dp).clip(CircleShape).background(if (selected) CarColors.Accent else CarColors.SurfaceHigh),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, stringResource(label), tint = if (selected) CarColors.OnAccent else CarColors.Text, modifier = Modifier.size(32.dp))
+        }
     }
 }
+
+/** Half the 104 dp side rail, for two keys side by side (76 dp high). */
+private val RAIL_HALF = 50.dp
 
 @Composable
 private fun SmallRailButton(
     icon: ImageVector,
     label: Int,
+    width: androidx.compose.ui.unit.Dp = CAR_TARGET,
     onClick: () -> Unit,
 ) {
     Box(
         modifier =
             Modifier
-                .size(48.dp)
+                .size(width = width, height = CAR_TARGET)
                 .clip(CircleShape)
-                .clickable(onClick = onClick),
+                .carFocus(CircleShape)
+                .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, stringResource(label), tint = CarColors.Text, modifier = Modifier.size(28.dp))
+        Icon(icon, stringResource(label), tint = CarColors.Text, modifier = Modifier.size(30.dp))
     }
 }
 
@@ -564,12 +599,16 @@ private fun AppIcon(
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
-    val modifier =
+    Box(
         Modifier
-            .size(size.dp)
+            .size(maxOf(size.dp, CAR_TARGET))
             .clip(CircleShape)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-    AppIconImage(app, size, modifier)
+            .carFocus(CircleShape)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        AppIconImage(app, size, Modifier.size(size.dp).clip(CircleShape))
+    }
 }
 
 /** The app icon, or for LibreHU apps their glyph on the accent colour (follows the theme live). */
@@ -1510,7 +1549,7 @@ private fun GridTile(
         modifier =
             Modifier
                 .clip(RoundedCornerShape(16.dp))
-                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+                .then(if (onClick != null) Modifier.carFocus(RoundedCornerShape(16.dp)).clickable(onClick = onClick) else Modifier)
                 .padding(4.dp),
     ) {
         icon()
@@ -1523,6 +1562,7 @@ private fun GridTile(
                 maxLines = 2,
                 textAlign = TextAlign.Center,
                 overflow = TextOverflow.Ellipsis,
+                style = androidx.compose.material3.LocalTextStyle.current.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading),
             )
         }
     }
@@ -1576,9 +1616,20 @@ private fun AppMenu(
                     actions.appInfo(pkg)
                     onDismiss()
                 }
-                MenuRow(Icons.Default.Block, stringResource(R.string.force_stop)) {
-                    actions.forceStop(pkg)
-                    onDismiss()
+                var armedStop by remember { mutableStateOf(false) }
+                LaunchedEffect(armedStop) {
+                    if (armedStop) {
+                        delay(4_000)
+                        armedStop = false
+                    }
+                }
+                MenuRow(Icons.Default.Block, stringResource(if (armedStop) R.string.force_stop_again else R.string.force_stop)) {
+                    if (armedStop) {
+                        actions.forceStop(pkg)
+                        onDismiss()
+                    } else {
+                        armedStop = true
+                    }
                 }
                 MenuRow(Icons.Default.Delete, stringResource(R.string.uninstall)) { confirmUninstall = true }
             }
@@ -1634,8 +1685,10 @@ private fun MenuRow(
         modifier =
             Modifier
                 .fillMaxWidth()
+                .heightIn(min = CAR_TARGET)
                 .clip(RoundedCornerShape(12.dp))
-                .clickable(onClick = onClick)
+                .carFocus(RoundedCornerShape(12.dp))
+                .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = 8.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

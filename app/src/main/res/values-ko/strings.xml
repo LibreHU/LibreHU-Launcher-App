@@ -741,4 +741,11 @@
     <string name="info_others">다른 프로젝트의 코드, 리소스 및 데이터</string>
     <string name="info_others_hint">항목을 누르면 라이선스를 볼 수 있습니다.</string>
     <string name="info_close">닫기</string>
+    <string name="control_center_open">제어 센터 열기</string>
+    <string name="standby_open">대기 시계 표시</string>
+    <string name="force_stop_again">한 번 더 누르면 강제 종료</string>
+    <string name="gps_sats">위성 %1$d개</string>
+    <string name="ambient_music">음악</string>
+    <string name="styled_on">켬</string>
+    <string name="styled_off">끔</string>
 </resources>

@@ -741,4 +741,11 @@
     <string name="info_others">其他项目的代码、资源和数据</string>
     <string name="info_others_hint">点按一项查看其许可证。</string>
     <string name="info_close">关闭</string>
+    <string name="control_center_open">打开控制中心</string>
+    <string name="standby_open">显示待机时钟</string>
+    <string name="force_stop_again">再按一次强行停止</string>
+    <string name="gps_sats">%1$d 颗卫星</string>
+    <string name="ambient_music">音乐</string>
+    <string name="styled_on">开</string>
+    <string name="styled_off">关</string>
 </resources>

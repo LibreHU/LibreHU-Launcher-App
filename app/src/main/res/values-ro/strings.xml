@@ -741,4 +741,11 @@
     <string name="info_others">Cod, resurse și date din alte proiecte</string>
     <string name="info_others_hint">Atinge unul pentru a-i citi licența.</string>
     <string name="info_close">Închide</string>
+    <string name="control_center_open">Deschide centrul de control</string>
+    <string name="standby_open">Afișează ceasul în așteptare</string>
+    <string name="force_stop_again">Apasă din nou pentru oprire forțată</string>
+    <string name="gps_sats">%1$d sat.</string>
+    <string name="ambient_music">Muzică</string>
+    <string name="styled_on">DA</string>
+    <string name="styled_off">NU</string>
 </resources>

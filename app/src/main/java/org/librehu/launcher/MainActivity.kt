@@ -1,6 +1,5 @@
 package org.librehu.launcher
 
-import org.librehu.launcher.data.clickSound
 import android.app.Activity
 import android.app.WallpaperManager
 import android.appwidget.AppWidgetManager
@@ -39,10 +38,10 @@ import org.librehu.launcher.data.LauncherPrefs
 import org.librehu.launcher.data.MediaRepository
 import org.librehu.launcher.data.ThemeController
 import org.librehu.launcher.data.ThemeStore
-import org.librehu.launcher.ui.ThemeStyle
 import org.librehu.launcher.data.VehicleLink
 import org.librehu.launcher.data.WallpaperKind
 import org.librehu.launcher.data.WidgetHost
+import org.librehu.launcher.data.clickSound
 import org.librehu.launcher.headunit.HeadUnitBridge
 import org.librehu.launcher.lock.LockActivity
 import org.librehu.launcher.lock.LockStore
@@ -51,18 +50,21 @@ import org.librehu.launcher.sos.SosActivity
 import org.librehu.launcher.sos.SosStore
 import org.librehu.launcher.speed.SpeedLimitManager
 import org.librehu.launcher.speed.SpeedWidget
-import org.librehu.launcher.weather.WeatherRepo
 import org.librehu.launcher.standby.StandbyActivity
 import org.librehu.launcher.standby.StandbyStore
 import org.librehu.launcher.status.GpsStatusWatcher
 import org.librehu.launcher.tpms.TpmsManager
 import org.librehu.launcher.tpms.TpmsWidget
+import org.librehu.launcher.ui.CarNotice
+import org.librehu.launcher.ui.CarNoticeBanner
 import org.librehu.launcher.ui.CarTheme
 import org.librehu.launcher.ui.LauncherActions
 import org.librehu.launcher.ui.LauncherScreen
 import org.librehu.launcher.ui.PowerChoice
 import org.librehu.launcher.ui.Screen
+import org.librehu.launcher.ui.ThemeStyle
 import org.librehu.launcher.ui.showPowerMenu
+import org.librehu.launcher.weather.WeatherRepo
 
 /** Home screen: dashboard (widgets + now playing), app grid, and the shortcut rail. */
 class MainActivity : ComponentActivity() {
@@ -117,7 +119,7 @@ class MainActivity : ComponentActivity() {
                         org.librehu.launcher.data.SettingsBackup
                             .export(this@MainActivity, uri)
                     }
-                Toast.makeText(this@MainActivity, if (ok) R.string.backup_exported else R.string.backup_failed, Toast.LENGTH_LONG).show()
+                if (ok) Toast.makeText(this@MainActivity, R.string.backup_exported, Toast.LENGTH_LONG).show() else CarNotice.error(this@MainActivity, R.string.backup_failed)
             }
         }
 
@@ -131,7 +133,7 @@ class MainActivity : ComponentActivity() {
                             .import(this@MainActivity, uri)
                     }
                 if (error != null) {
-                    Toast.makeText(this@MainActivity, getString(R.string.backup_import_failed, error), Toast.LENGTH_LONG).show()
+                    CarNotice.error(this@MainActivity, R.string.backup_import_failed, error)
                 } else {
                     Toast.makeText(this@MainActivity, R.string.backup_imported, Toast.LENGTH_LONG).show()
                     // Everything is loaded at start: restart the launcher.
@@ -158,7 +160,7 @@ class MainActivity : ComponentActivity() {
             if (uri == null) return@registerForActivityResult
             lifecycleScope.launch {
                 val ok = withContext(Dispatchers.IO) { apps.setIcon(key, uri) }
-                if (!ok) Toast.makeText(this@MainActivity, R.string.app_custom_icon_error, Toast.LENGTH_LONG).show()
+                if (!ok) CarNotice.error(this@MainActivity, R.string.app_custom_icon_error)
             }
         }
 
@@ -296,11 +298,7 @@ class MainActivity : ComponentActivity() {
                 renewOnlineWallpaper = {
                     lifecycleScope.launch {
                         val ok = org.librehu.launcher.data.OnlineWallpaper.refreshIfDue(this@MainActivity, theme, force = true)
-                        if (!ok) {
-                            android.widget.Toast
-                                .makeText(this@MainActivity, R.string.wallpaper_online_failed, android.widget.Toast.LENGTH_SHORT)
-                                .show()
-                        }
+                        if (!ok) CarNotice.error(this@MainActivity, R.string.wallpaper_online_failed)
                     }
                 },
                 chooseLiveWallpaper = ::chooseLiveWallpaper,
@@ -327,7 +325,10 @@ class MainActivity : ComponentActivity() {
             )
         setContent {
             CarTheme {
-                LauncherScreen(apps, prefs, media, widgets, theme, themeController, screen.value, actions)
+                androidx.compose.foundation.layout.Box {
+                    LauncherScreen(apps, prefs, media, widgets, theme, themeController, screen.value, actions)
+                    CarNoticeBanner()
+                }
             }
         }
     }
@@ -409,7 +410,7 @@ class MainActivity : ComponentActivity() {
                     headUnit.resetSoc()
                 }
             }
-        if (!ok) Toast.makeText(this, R.string.power_failed, Toast.LENGTH_LONG).show()
+        if (!ok) CarNotice.error(this, R.string.power_failed)
     }
 
     override fun onPause() {
@@ -517,7 +518,7 @@ class MainActivity : ComponentActivity() {
     ) {
         lifecycleScope.launch {
             val ok = withContext(Dispatchers.IO) { runCatching(work).getOrDefault(false) }
-            if (!ok) Toast.makeText(this@MainActivity, error, Toast.LENGTH_LONG).show()
+            if (!ok) CarNotice.error(this@MainActivity, error)
         }
     }
 
@@ -545,7 +546,7 @@ class MainActivity : ComponentActivity() {
             } catch (_: ActivityNotFoundException) {
             }
         }
-        Toast.makeText(this, R.string.wallpaper_live_error, Toast.LENGTH_LONG).show()
+        CarNotice.error(this, R.string.wallpaper_live_error)
     }
 
     private fun hideSystemBars() {

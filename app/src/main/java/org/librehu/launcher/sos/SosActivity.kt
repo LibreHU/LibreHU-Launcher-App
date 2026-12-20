@@ -53,17 +53,20 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlin.math.abs
 import kotlinx.coroutines.delay
 import org.librehu.launcher.R
 import org.librehu.launcher.ui.CarColors
 import org.librehu.launcher.ui.CarTheme
+import kotlin.math.abs
 
 /**
  * SOS screen: countdown before calling the emergency number (cancellable), then large call buttons (emergency number,
@@ -189,6 +192,8 @@ class SosActivity : ComponentActivity() {
                         color = SOS_RED,
                         fontSize = 34.sp,
                         fontWeight = FontWeight.Bold,
+                        // Announced at once by TalkBack (audit 05/12): the call starts by itself at 0.
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive },
                     )
                     BigButton(Icons.Default.Close, stringResource(R.string.sos_cancel), CarColors.SurfaceHigh, CarColors.Text) {
                         countdown.intValue = 0
@@ -202,7 +207,14 @@ class SosActivity : ComponentActivity() {
                 for (c in s.contacts) {
                     BigButton(Icons.Default.Person, c.name.ifBlank { c.number }, CarColors.SurfaceHigh, CarColors.Text) { call(c.number) }
                 }
-                if (status.value.isNotEmpty()) Text(status.value, color = CarColors.TextDim, fontSize = 16.sp)
+                if (status.value.isNotEmpty()) {
+                    Text(
+                        status.value,
+                        color = CarColors.TextDim,
+                        fontSize = 16.sp,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
                 Text(stringResource(R.string.sos_bt_hint), color = CarColors.TextDim, fontSize = 14.sp)
                 BigButton(null, stringResource(R.string.close), CarColors.Surface, CarColors.TextDim) { finish() }
             }
