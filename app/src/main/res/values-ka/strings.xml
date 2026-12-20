@@ -753,4 +753,5 @@
     <string name="bar_volume_pair">− და +</string>
     <string name="bar_volume_single">ერთი ღილაკი</string>
     <string name="bar_volume_single_hint">ზოლზე ერთი ღილაკი ხმის პანელს ხსნის (სლაიდერი, − და +)</string>
+    <string name="more_info">მეტი ინფორმაცია</string>
 </resources>
