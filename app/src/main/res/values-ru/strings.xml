@@ -753,4 +753,5 @@
     <string name="bar_volume_pair">− и +</string>
     <string name="bar_volume_single">Одна кнопка</string>
     <string name="bar_volume_single_hint">Одна кнопка на панели открывает окно громкости (ползунок, − и +)</string>
+    <string name="more_info">Подробнее</string>
 </resources>

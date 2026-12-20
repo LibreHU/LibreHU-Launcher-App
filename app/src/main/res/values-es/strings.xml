@@ -753,4 +753,5 @@
     <string name="bar_volume_pair">− y +</string>
     <string name="bar_volume_single">Un botón</string>
     <string name="bar_volume_single_hint">Un solo botón en la barra abre el panel de volumen (deslizador, − y +)</string>
+    <string name="more_info">Más información</string>
 </resources>

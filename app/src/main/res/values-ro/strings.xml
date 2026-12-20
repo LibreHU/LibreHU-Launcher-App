@@ -753,4 +753,5 @@
     <string name="bar_volume_pair">− și +</string>
     <string name="bar_volume_single">Un buton</string>
     <string name="bar_volume_single_hint">Un singur buton pe bară deschide panoul de volum (glisor, − și +)</string>
+    <string name="more_info">Mai multe informații</string>
 </resources>

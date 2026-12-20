@@ -121,7 +121,7 @@ fun ObdScreen() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (!st.connected) {
-                Text(stringResource(R.string.obd_hint), color = CarColors.TextDim, fontSize = CarText.Small)
+                HintText(stringResource(R.string.obd_hint))
                 return@Column
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {

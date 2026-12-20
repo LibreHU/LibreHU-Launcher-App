@@ -777,9 +777,7 @@ private fun Section(title: String) {
 }
 
 @Composable
-private fun Hint(text: String) {
-    Text(text, color = CarColors.TextDim, fontSize = CarText.Small)
-}
+private fun Hint(text: String) = HintText(text)
 
 @Composable
 private fun Pill(

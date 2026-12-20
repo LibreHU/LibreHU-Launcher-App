@@ -753,4 +753,5 @@
     <string name="bar_volume_pair">− e +</string>
     <string name="bar_volume_single">Um botão</string>
     <string name="bar_volume_single_hint">Um único botão na barra abre o painel de volume (cursor, − e +)</string>
+    <string name="more_info">Mais informações</string>
 </resources>
