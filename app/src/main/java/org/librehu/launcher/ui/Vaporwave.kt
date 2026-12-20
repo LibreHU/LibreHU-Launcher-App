@@ -17,12 +17,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 import kotlin.random.Random
-import kotlinx.coroutines.delay
 
 /**
  * Vaporwave / synthwave sunset, as on the record covers and music videos of the 2010s looking back at the 1980s: a
@@ -31,8 +31,10 @@ import kotlinx.coroutines.delay
  */
 @Composable
 internal fun Vaporwave() {
-    val time = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) {
+    val time = remember { mutableFloatStateOf(STILL_SECONDS) }
+    val still = animationsOff()
+    LaunchedEffect(still) {
+        if (still) return@LaunchedEffect
         val start = SystemClock.uptimeMillis()
         while (true) {
             withFrameMillis { time.floatValue = (SystemClock.uptimeMillis() - start) / 1000f }

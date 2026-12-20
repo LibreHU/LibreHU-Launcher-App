@@ -741,4 +741,11 @@
     <string name="info_others">Kód, zdroje a data jiných projektů</string>
     <string name="info_others_hint">Klepnutím zobrazíte licenci.</string>
     <string name="info_close">Zavřít</string>
+    <string name="control_center_open">Otevřít ovládací centrum</string>
+    <string name="standby_open">Zobrazit hodiny v pohotovosti</string>
+    <string name="force_stop_again">Stiskněte znovu pro vynucené ukončení</string>
+    <string name="gps_sats">%1$d sat.</string>
+    <string name="ambient_music">Hudba</string>
+    <string name="styled_on">ZAP</string>
+    <string name="styled_off">VYP</string>
 </resources>

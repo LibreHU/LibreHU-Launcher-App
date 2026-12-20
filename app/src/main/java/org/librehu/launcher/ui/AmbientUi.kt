@@ -90,7 +90,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -103,25 +102,27 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 import kotlinx.coroutines.delay
 import org.librehu.launcher.R
 import org.librehu.launcher.data.AndroidAutoLink
 import org.librehu.launcher.data.LauncherApp
 import org.librehu.launcher.data.LauncherPrefs
-import org.librehu.launcher.data.WidgetHost
 import org.librehu.launcher.data.MediaRepository
 import org.librehu.launcher.data.NowPlaying
+import org.librehu.launcher.data.WidgetHost
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 /*
  * Ambient style ([ThemeStyle.AMBIENT]): the layout of a connected-car tablet screen. Black fading to night blue, the
@@ -237,7 +238,7 @@ internal fun AmbientShell(
                     }
                 }
             val optionList = ambientOptions(screen, actions) { sources = true }
-            val optionsKey = AmbientButton(R.string.ambient_options, Icons.Outlined.ListAlt, enabled = optionList.isNotEmpty()) { options = optionList }
+            val optionsKey = AmbientButton(R.string.ambient_options, null, enabled = optionList.isNotEmpty()) { options = optionList }
             AmbientBottomBar(
                 when (screen) {
                     Screen.HOME -> listOf(AmbientButton(R.string.ambient_menu, null) { actions.show(Screen.MENU) }, optionsKey)
@@ -256,6 +257,8 @@ internal fun AmbientShell(
             )
         }
         if (sources) AmbientSources(actions) { sources = false }
+        // Back closes the Options menu first (it is drawn over the screen, not a window).
+        androidx.activity.compose.BackHandler(enabled = options != null) { options = null }
         options?.let { list -> AmbientOptionsPopup(list) { options = null } }
     }
 }
@@ -272,7 +275,7 @@ private fun AmbientTopBar(
     val context = LocalContext.current
     val now = rememberMinute()
     Column(Modifier.fillMaxWidth()) {
-        Box(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 20.dp)) {
+        Box(Modifier.fillMaxWidth().heightIn(min = CAR_TARGET).padding(horizontal = 20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.align(Alignment.CenterStart)) {
                 Text(
                     android.text.format.DateFormat
@@ -282,10 +285,9 @@ private fun AmbientTopBar(
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Light,
                 )
-                Spacer(Modifier.width(20.dp))
-                ShortcutIcon(Icons.Outlined.Map) { openNavigation(context, actions) }
-                Spacer(Modifier.width(8.dp))
-                ShortcutIcon(Icons.Outlined.MusicNote) { actions.show(Screen.MEDIA) }
+                Spacer(Modifier.width(2.dp))
+                ShortcutIcon(Icons.Outlined.Map, R.string.ambient_map) { openNavigation(context, actions) }
+                ShortcutIcon(Icons.Outlined.MusicNote, R.string.ambient_music) { actions.show(Screen.MEDIA) }
             }
             // In the middle: the page dots on the home pages, the name of the screen elsewhere.
             if (pager != null && pager.pageCount > 1) {
@@ -295,7 +297,7 @@ private fun AmbientTopBar(
                             Modifier
                                 .size(7.dp)
                                 .clip(CircleShape)
-                                .background(Color.White.copy(alpha = if (i == pager.currentPage) 1f else 0.2f)),
+                                .background(Color.White.copy(alpha = if (i == pager.currentPage) 1f else 0.5f)),
                         )
                     }
                 }
@@ -322,15 +324,18 @@ private fun AmbientTopBar(
 @Composable
 private fun ShortcutIcon(
     icon: ImageVector,
+    label: Int,
     onClick: () -> Unit,
 ) {
+    // 76 dp to touch, the 40 dp framed key drawn in the middle.
     Box(
-        Modifier
-            .size(40.dp)
-            .border(BorderStroke(1.5.dp, CarColors.Accent))
-            .clickable(onClick = onClick),
+        Modifier.size(CAR_TARGET).carFocus().clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, tint = LIGHT, modifier = Modifier.size(24.dp)) }
+    ) {
+        Box(Modifier.size(40.dp).border(BorderStroke(1.5.dp, CarColors.Accent)), contentAlignment = Alignment.Center) {
+            Icon(icon, stringResource(label), tint = LIGHT, modifier = Modifier.size(24.dp))
+        }
+    }
 }
 
 private class AmbientButton(
@@ -345,7 +350,7 @@ private class AmbientButton(
 /** Two or three buttons side by side: grey sheen on top, black in the middle, the accent light at the bottom. */
 @Composable
 private fun AmbientBottomBar(buttons: List<AmbientButton>) {
-    Row(Modifier.fillMaxWidth().height(62.dp).padding(start = 16.dp, end = 16.dp, bottom = 6.dp)) {
+    Row(Modifier.fillMaxWidth().height(CAR_TARGET + 6.dp).padding(start = 16.dp, end = 16.dp, bottom = 6.dp)) {
         buttons.forEach { BarButton(it) }
     }
 }
@@ -371,9 +376,10 @@ private fun RowScope.BarButton(b: AmbientButton) {
                         1f to if (pressed) accent else deep(accent),
                     ),
                 ).border(BorderStroke(1.dp, accent))
+                .carFocus()
                 .then(
                     if (b.enabled) {
-                        Modifier.combinedClickable(interactionSource = interaction, indication = null, onClick = b.onClick, onLongClick = b.onLongClick)
+                        Modifier.combinedClickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = b.onClick, onLongClick = b.onLongClick)
                     } else {
                         Modifier
                     },
@@ -491,12 +497,16 @@ private fun AmbientWidgetSlot(
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
-                    .size(40.dp)
-                    .background(Color.Black.copy(alpha = 0.6f))
-                    .border(BorderStroke(1.dp, CarColors.Accent))
-                    .combinedClickable(onClick = { onOptions(menu) }),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Icons.Outlined.MoreVert, null, tint = LIGHT, modifier = Modifier.size(24.dp)) }
+                    .size(CAR_TARGET)
+                    .carFocus()
+                    .combinedClickable(role = Role.Button, onClick = { onOptions(menu) }),
+                contentAlignment = Alignment.TopEnd,
+            ) {
+                Box(
+                    Modifier.size(40.dp).background(Color.Black.copy(alpha = 0.6f)).border(BorderStroke(1.dp, CarColors.Accent)),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.ambient_options), tint = LIGHT, modifier = Modifier.size(24.dp)) }
+            }
         }
     }
     if (picking) {
@@ -553,7 +563,11 @@ private fun Widget(
             .drawBehind { bottomGlow(if (pressed) accent else deep(accent), 0.85f) }
             .border(BorderStroke(1.dp, accent))
             .then(
-                if (onClick != null) Modifier.combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick) else Modifier,
+                if (onClick != null) {
+                    Modifier.carFocus().combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick)
+                } else {
+                    Modifier
+                },
             ),
         content = content,
     )
@@ -661,7 +675,7 @@ private fun startOrNote(
     try {
         context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: RuntimeException) {
-        android.widget.Toast.makeText(context, R.string.factory_no_app, android.widget.Toast.LENGTH_SHORT).show()
+        CarNotice.error(context, R.string.factory_no_app)
     }
 }
 
@@ -672,7 +686,7 @@ private fun dialerTab(
 ) {
     val i = context.packageManager.getLaunchIntentForPackage(DIALER)
     if (i == null) {
-        android.widget.Toast.makeText(context, R.string.factory_no_app, android.widget.Toast.LENGTH_SHORT).show()
+        CarNotice.error(context, R.string.factory_no_app)
         return
     }
     startOrNote(context, i.putExtra("org.librehu.dialer.extra.OPEN_TAB", tab))
@@ -842,7 +856,8 @@ private fun MenuTile(
             }.background(Color.Black.copy(alpha = 0.75f))
             .drawBehind { if (pressed) bottomGlow(deep(accent), 0.9f) }
             .border(BorderStroke(1.dp, accent))
-            .clickable(interactionSource = interaction, indication = null, onClick = t.onClick),
+            .carFocus()
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = t.onClick),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -950,8 +965,15 @@ private fun ambientOptions(
                 AmbientOption(R.string.ambient_sources, onClick = onSources),
                 AmbientOption(R.string.ambient_open_player) { actions.mediaOpen() },
                 AmbientOption(R.string.ambient_sound) { openSound(context) },
+                AmbientOption(R.string.home) { actions.show(Screen.HOME) },
             )
-        else -> emptyList()
+        // The long presses of the bar (Back: home; projection: CarPlay) as plain choices too.
+        Screen.MENU ->
+            listOf(
+                AmbientOption(R.string.factory_carplay) { openPackage(context, actions, CARPLAY) },
+                AmbientOption(R.string.home) { actions.show(Screen.HOME) },
+            )
+        else -> listOf(AmbientOption(R.string.home) { actions.show(Screen.HOME) })
     }
 }
 
@@ -987,11 +1009,11 @@ internal fun AmbientOptionsPopup(
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(54.dp)
+                        .height(CAR_TARGET)
                         .drawBehind { if (pressed) drawRect(Brush.verticalGradient(listOf(Color.Transparent, accent))) }
                         .then(
                             if (item.enabled) {
-                                Modifier.clickable(interactionSource = interaction, indication = null) {
+                                Modifier.carFocus().clickable(interactionSource = interaction, indication = null, role = Role.Button) {
                                     onDismiss()
                                     item.onClick()
                                 }
@@ -1199,14 +1221,14 @@ private fun Transport(
     small: Boolean,
 ) {
     if (small) {
-        Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            RoundButton(Icons.Outlined.SkipPrevious, 44.dp, false, actions.mediaPrevious)
-            RoundButton(if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, 52.dp, true, actions.mediaToggle)
-            RoundButton(Icons.Outlined.SkipNext, 44.dp, false, actions.mediaNext)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RoundButton(Icons.Outlined.SkipPrevious, R.string.factory_previous, 44.dp, false, actions.mediaPrevious)
+            RoundButton(if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, if (playing) R.string.factory_pause else R.string.factory_play, 52.dp, true, actions.mediaToggle)
+            RoundButton(Icons.Outlined.SkipNext, R.string.factory_next, 44.dp, false, actions.mediaNext)
         }
         return
     }
-    Row(Modifier.fillMaxWidth().height(60.dp)) {
+    Row(Modifier.fillMaxWidth().height(CAR_TARGET)) {
         BarButton(AmbientButton(R.string.factory_previous, Icons.Outlined.SkipPrevious, onClick = actions.mediaPrevious))
         BarButton(AmbientButton(if (playing) R.string.factory_pause else R.string.factory_play, if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, onClick = actions.mediaToggle))
         BarButton(AmbientButton(R.string.factory_next, Icons.Outlined.SkipNext, onClick = actions.mediaNext))
@@ -1216,21 +1238,31 @@ private fun Transport(
 @Composable
 private fun RoundButton(
     icon: ImageVector,
+    label: Int,
     size: androidx.compose.ui.unit.Dp,
     lit: Boolean,
     onClick: () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
+    // 76 dp to touch, the round key drawn at its size inside.
     Box(
         Modifier
-            .size(size)
+            .size(maxOf(size, CAR_TARGET))
             .clip(CircleShape)
-            .background(Brush.verticalGradient(0f to SHEEN, 0.2f to BAR_TOP, 0.5f to BAR_BOTTOM, 1f to Color.Black))
-            .border(BorderStroke(if (lit || pressed) 2.dp else 1.dp, if (lit || pressed) CarColors.Accent else Color(0xFF4A515B)), CircleShape)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick),
+            .carFocus(CircleShape)
+            .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, tint = LIGHT, modifier = Modifier.size(size * 0.55f)) }
+    ) {
+        Box(
+            Modifier
+                .size(size)
+                .clip(CircleShape)
+                .background(Brush.verticalGradient(0f to SHEEN, 0.2f to BAR_TOP, 0.5f to BAR_BOTTOM, 1f to Color.Black))
+                .border(BorderStroke(if (lit || pressed) 2.dp else 1.dp, if (lit || pressed) CarColors.Accent else Color(0xFF4A515B)), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { Icon(icon, stringResource(label), tint = LIGHT, modifier = Modifier.size(size * 0.55f)) }
+    }
 }
 
 /** Sources: radio, disc, Android Auto, CarPlay and the music apps, in a lit frame. */

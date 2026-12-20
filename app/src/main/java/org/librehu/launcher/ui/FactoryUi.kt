@@ -38,14 +38,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.QueueMusic
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Album
-import androidx.compose.material.icons.outlined.Input
-import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Input
 import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Navigation
@@ -81,6 +81,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -279,7 +280,7 @@ private fun FactoryTileView(
     val pressed by interaction.collectIsPressedAsState()
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.width(width).combinedClickable(interactionSource = interaction, indication = null, onClick = onClick, onLongClick = onLongClick),
+        modifier = Modifier.width(width).carFocus().combinedClickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick, onLongClick = onLongClick),
     ) {
         Box(
             Modifier
@@ -324,7 +325,7 @@ private fun FactoryVehicle(
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             FramedKey(onClick = { actions.show(pages[(i + pages.size - 1) % pages.size].first) }) {
-                Icon(Icons.Outlined.ChevronLeft, null, tint = Color.White, modifier = Modifier.size(40.dp))
+                Icon(Icons.Outlined.ChevronLeft, stringResource(R.string.previous), tint = Color.White, modifier = Modifier.size(40.dp))
             }
             Text(
                 stringResource(pages[i].second),
@@ -335,7 +336,7 @@ private fun FactoryVehicle(
                 modifier = Modifier.weight(1f),
             )
             FramedKey(onClick = { actions.show(pages[(i + 1) % pages.size].first) }) {
-                Icon(Icons.Outlined.ChevronRight, null, tint = Color.White, modifier = Modifier.size(40.dp))
+                Icon(Icons.Outlined.ChevronRight, stringResource(R.string.next), tint = Color.White, modifier = Modifier.size(40.dp))
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp)) { content() }
@@ -632,9 +633,9 @@ private fun SoftKeys(keys: List<SoftKey?>) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center,
-                            modifier = Modifier.fillMaxSize().clickable(interactionSource = interaction, indication = null, onClick = k.onClick),
+                            modifier = Modifier.fillMaxSize().carFocus().clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = k.onClick),
                         ) {
-                            Text(stringResource(k.label), color = if (pressed) CarColors.Accent else Color.White, fontFamily = FactoryFont, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, maxLines = 1)
+                            Text(stringResource(k.label), color = if (pressed) CarColors.Accent else Color.White, fontFamily = FactoryFont, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Icon(k.icon, null, tint = if (pressed) CarColors.Accent else Color.White, modifier = Modifier.size(36.dp).padding(top = 4.dp))
                         }
                     }
@@ -721,7 +722,7 @@ private fun SourceCell(
     val tint = if (pressed) CarColors.Accent else Color.White
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.fillMaxHeight().clickable(interactionSource = interaction, indication = null, onClick = onClick).padding(horizontal = 16.dp),
+        modifier = modifier.fillMaxHeight().carFocus().clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick).padding(horizontal = 16.dp),
     ) {
         if (src.icon != null) {
             Icon(src.icon, null, tint = tint, modifier = Modifier.size(30.dp))
@@ -870,7 +871,7 @@ internal fun openSound(context: Context) {
     try {
         context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: RuntimeException) {
-        android.widget.Toast.makeText(context, R.string.factory_no_app, android.widget.Toast.LENGTH_SHORT).show()
+        CarNotice.error(context, R.string.factory_no_app)
     }
 }
 
@@ -881,7 +882,7 @@ internal fun openServiceTab(
 ) {
     val i = context.packageManager.getLaunchIntentForPackage(LIBREHU_SERVICE)
     if (i == null) {
-        android.widget.Toast.makeText(context, R.string.factory_no_app, android.widget.Toast.LENGTH_SHORT).show()
+        CarNotice.error(context, R.string.factory_no_app)
         return
     }
     context.startActivity(i.putExtra("tab", tab).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
@@ -919,7 +920,7 @@ internal fun openPackage(
     if (c != null) {
         actions.launch(c)
     } else {
-        android.widget.Toast.makeText(context, R.string.factory_no_app, android.widget.Toast.LENGTH_SHORT).show()
+        CarNotice.error(context, R.string.factory_no_app)
     }
 }
 

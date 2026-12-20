@@ -8,9 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
 /** Accent colours: a light tone for dark mode, a deeper one for light mode. */
@@ -70,6 +71,38 @@ enum class ThemeStyle {
     }
 }
 
+/** WCAG contrast ratio of two opaque colours. */
+internal fun contrast(
+    a: Color,
+    b: Color,
+): Float {
+    val la = a.luminance() + 0.05f
+    val lb = b.luminance() + 0.05f
+    return if (la > lb) la / lb else lb / la
+}
+
+/** [from] moved towards [towards] in small steps until it reaches [ratio] against [on] (WCAG 1.4.3: 4.5:1). */
+internal fun readable(
+    from: Color,
+    towards: Color,
+    on: Color,
+    ratio: Float = 4.5f,
+): Color {
+    var t = 0f
+    var c = from
+    while (contrast(c, on) < ratio && t < 1f) {
+        t += 0.02f
+        c = lerp(from, towards, t)
+    }
+    return c
+}
+
+/** Black or white text on [bg], whichever reads better (an accent can be light or dark, the custom one is any). */
+internal fun textOn(
+    bg: Color,
+    dark: Color = Color(0xFF202124),
+): Color = if (contrast(dark, bg) >= contrast(Color.White, bg)) dark else Color.White
+
 data class CarPalette(
     val dark: Boolean,
     val background: Color,
@@ -102,15 +135,17 @@ data class CarPalette(
             val black = Color(0xFF050505)
             val white = Color(0xFFF7F5F0)
             return if (dark) {
+                val surface = lerp(black, accent, 0.10f)
                 CarPalette(
                     dark = true,
                     background = lerp(black, accent, 0.05f),
-                    surface = lerp(black, accent, 0.10f).copy(alpha = a),
+                    surface = surface.copy(alpha = a),
                     surfaceHigh = lerp(black, accent, 0.18f),
                     accent = accent,
                     onAccent = lerp(black, accent, 0.10f),
                     text = lerp(accent, Color.White, 0.25f),
-                    textDim = lerp(black, accent, 0.62f),
+                    // The accent dimmed, but never under 4.5:1 on the surface (audit 05/12: 3.2 to 4.4:1 at night).
+                    textDim = readable(lerp(black, accent, 0.62f), lerp(accent, Color.White, 0.4f), surface),
                     style = ThemeStyle.RETRO,
                     segment = segment,
                 )
@@ -184,18 +219,22 @@ data class CarPalette(
                     surface = Color(0xFF1E1F22).copy(alpha = a),
                     surfaceHigh = Color(0xFF2B2D31),
                     accent = accent,
-                    onAccent = Color(0xFF202124),
+                    // Dark text on the light accents, white on a dark custom one.
+                    onAccent = textOn(accent),
                     text = Color(0xFFE8EAED),
                     textDim = Color(0xFF9AA0A6),
                     segment = segment,
                 )
             } else {
+                // Light: the accent is a text colour (section titles) and a background under white text, so it is
+                // deepened to 4.5:1 on white when needed (audit 05/12: orange 3.1:1, custom orange 2.2:1).
+                val deep = readable(accent, Color.Black, Color.White)
                 CarPalette(
                     dark = false,
                     background = Color(0xFFF1F3F4),
                     surface = Color(0xFFFFFFFF).copy(alpha = a),
                     surfaceHigh = Color(0xFFE8EAED),
-                    accent = accent,
+                    accent = deep,
                     onAccent = Color(0xFFFFFFFF),
                     text = Color(0xFF202124),
                     textDim = Color(0xFF5F6368),

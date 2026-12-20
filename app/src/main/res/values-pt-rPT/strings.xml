@@ -741,4 +741,11 @@
     <string name="info_others">Código, recursos e dados de outros projetos</string>
     <string name="info_others_hint">Toque num para ler a licença.</string>
     <string name="info_close">Fechar</string>
+    <string name="control_center_open">Abrir o centro de controlo</string>
+    <string name="standby_open">Mostrar o relógio de repouso</string>
+    <string name="force_stop_again">Toque novamente para forçar a paragem</string>
+    <string name="gps_sats">%1$d sat.</string>
+    <string name="ambient_music">Música</string>
+    <string name="styled_on">LIG</string>
+    <string name="styled_off">DESL</string>
 </resources>

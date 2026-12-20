@@ -741,4 +741,11 @@
     <string name="info_others">Código, recursos y datos de otros proyectos</string>
     <string name="info_others_hint">Toca uno para leer su licencia.</string>
     <string name="info_close">Cerrar</string>
+    <string name="control_center_open">Abrir el centro de control</string>
+    <string name="standby_open">Mostrar el reloj de reposo</string>
+    <string name="force_stop_again">Pulsa otra vez para forzar la detención</string>
+    <string name="gps_sats">%1$d sat.</string>
+    <string name="ambient_music">Música</string>
+    <string name="styled_on">SÍ</string>
+    <string name="styled_off">NO</string>
 </resources>

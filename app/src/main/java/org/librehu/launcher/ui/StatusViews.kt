@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -195,8 +196,9 @@ fun GpsStatusView(onAskPermission: () -> Unit) {
         when (s.fix) {
             GpsFix.NO_PERMISSION -> Triple(Icons.Default.GpsOff, CarColors.TextDim, "")
             GpsFix.OFF -> Triple(Icons.Default.GpsOff, CarColors.TextDim, "")
-            GpsFix.SEARCHING -> Triple(Icons.Default.GpsNotFixed, Color(0xFFFDD663), if (s.inView > 0) "${s.inView}" else "")
-            GpsFix.FIX -> Triple(Icons.Default.GpsFixed, Color(0xFF81C995), "${s.used}")
+            // The number says what it counts (audit 05/12: a bare « 0 »).
+            GpsFix.SEARCHING -> Triple(Icons.Default.GpsNotFixed, Color(0xFFFDD663), if (s.inView > 0) stringResource(R.string.gps_sats, s.inView) else "")
+            GpsFix.FIX -> Triple(Icons.Default.GpsFixed, Color(0xFF81C995), stringResource(R.string.gps_sats, s.used))
         }
     Row(
         Modifier
@@ -233,7 +235,7 @@ fun PowerMenu(
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val items =
                     listOfNotNull(
@@ -271,10 +273,11 @@ private fun PowerButton(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = 56.dp)
+                .heightIn(min = CAR_TARGET)
                 .clip(RoundedCornerShape(50))
                 .background(if (selected) CarColors.Accent else CarColors.SurfaceHigh)
-                .clickable(onClick = onClick)
+                .carFocus(RoundedCornerShape(50))
+                .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = 24.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
