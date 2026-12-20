@@ -753,4 +753,5 @@
     <string name="bar_volume_pair">− 和 +</string>
     <string name="bar_volume_single">一個按鈕</string>
     <string name="bar_volume_single_hint">列上的一個按鈕開啟音量面板（滑桿、− 和 +）</string>
+    <string name="more_info">更多資訊</string>
 </resources>

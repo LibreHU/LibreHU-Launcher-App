@@ -753,4 +753,5 @@
     <string name="bar_volume_pair">− en +</string>
     <string name="bar_volume_single">Eén knop</string>
     <string name="bar_volume_single_hint">Eén knop op de balk opent het volumepaneel (schuifregelaar, − en +)</string>
+    <string name="more_info">Meer info</string>
 </resources>

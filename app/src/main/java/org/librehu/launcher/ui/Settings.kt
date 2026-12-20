@@ -1022,7 +1022,7 @@ fun SettingSection(title: String) {
 }
 
 @Composable
-fun SettingHint(text: String) = Text(text, color = CarColors.TextDim, fontSize = CarText.Small)
+fun SettingHint(text: String) = HintText(text)
 
 @Composable
 fun SettingChoice(
@@ -1125,7 +1125,7 @@ fun SettingSwitch(
     ) {
         Column(Modifier.weight(1f)) {
             Text(title, color = CarColors.Text, fontSize = CarText.Small)
-            if (subtitle != null) Text(subtitle, color = CarColors.TextDim, fontSize = CarText.Small)
+            if (subtitle != null) HintText(subtitle)
         }
         Spacer(Modifier.width(16.dp))
         Switch(
