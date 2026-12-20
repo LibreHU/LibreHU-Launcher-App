@@ -104,7 +104,7 @@ fun Wallpaper(theme: ThemeStore) {
                     androidx.compose.material3.Text(
                         caption,
                         color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f),
-                        fontSize = 11.sp,
+                        fontSize = CarText.Small,
                         maxLines = 1,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                         modifier =

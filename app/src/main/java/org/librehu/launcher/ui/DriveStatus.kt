@@ -27,7 +27,7 @@ fun WeatherChip() {
     val w by repo.now.collectAsStateWithLifecycle()
     val now = w ?: return
     if (!s.enabled || !s.statusBar) return
-    Text(WeatherRepo.symbol(now.code, now.day) + " " + WeatherRepo.temp(now.tempC, s.fahrenheit), color = CarColors.Text, fontSize = 18.sp)
+    Text(WeatherRepo.symbol(now.code, now.day) + " " + WeatherRepo.temp(now.tempC, s.fahrenheit), color = CarColors.Text, fontSize = CarText.Small)
 }
 
 /** Limit sign of the road for the shortcut bar, red inside while too fast; nothing when off or unknown. */

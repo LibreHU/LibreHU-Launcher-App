@@ -118,7 +118,7 @@ fun BluetoothSetupPage() {
                     },
                 ),
                 color = if (visible) CarColors.Accent else CarColors.TextDim,
-                fontSize = 15.sp,
+                fontSize = CarText.Small,
             )
         }
         if (!on) {
@@ -146,8 +146,8 @@ fun BluetoothSetupPage() {
         stringResource(R.string.bt_setup_step4),
     ).forEachIndexed { i, step ->
         Row(verticalAlignment = Alignment.Top) {
-            Text("${i + 1}.", color = CarColors.Accent, fontSize = 18.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 10.dp))
-            Text(step, color = CarColors.Text, fontSize = 17.sp)
+            Text("${i + 1}.", color = CarColors.Accent, fontSize = CarText.Small, fontWeight = FontWeight.Medium, modifier = Modifier.padding(end = 10.dp))
+            Text(step, color = CarColors.Text, fontSize = CarText.Small)
         }
     }
 
@@ -167,11 +167,11 @@ fun BluetoothSetupPage() {
                     modifier = Modifier.size(26.dp),
                 )
                 Spacer(Modifier.size(12.dp))
-                Text(label, color = CarColors.Text, fontSize = 18.sp, modifier = Modifier.weight(1f))
+                Text(label, color = CarColors.Text, fontSize = CarText.Small, modifier = Modifier.weight(1f))
                 Text(
                     stringResource(if (connected) R.string.bt_setup_connected else R.string.bt_setup_paired_one),
                     color = if (connected) CarColors.Accent else CarColors.TextDim,
-                    fontSize = 15.sp,
+                    fontSize = CarText.Small,
                 )
             }
         }

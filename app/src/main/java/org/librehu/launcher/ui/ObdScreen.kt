@@ -23,8 +23,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -106,7 +106,7 @@ fun ObdScreen() {
             Text(
                 stringResource(if (st.connected) R.string.obd_connected else R.string.obd_not_connected),
                 color = if (st.connected) CarColors.TextDim else Red,
-                fontSize = 14.sp,
+                fontSize = CarText.Small,
             )
             BatteryPanel(st, Modifier.weight(1f).fillMaxWidth())
             SettingChoice(stringResource(R.string.obd_settings), false) { openServiceObd(context) }
@@ -121,7 +121,7 @@ fun ObdScreen() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             if (!st.connected) {
-                Text(stringResource(R.string.obd_hint), color = CarColors.TextDim, fontSize = 16.sp)
+                Text(stringResource(R.string.obd_hint), color = CarColors.TextDim, fontSize = CarText.Small)
                 return@Column
             }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -138,7 +138,7 @@ fun ObdScreen() {
                 }
             }
             if (st.car.isNotEmpty()) {
-                Text(stringResource(R.string.obd_car_values), color = CarColors.Accent, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.obd_car_values), color = CarColors.Accent, fontSize = CarText.Small, fontWeight = FontWeight.Medium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     for ((key, text) in st.car.toSortedMap()) {
                         ValueTile(key.substringAfter('/'), text, key.substringBefore('/'))
@@ -163,9 +163,9 @@ private fun BatteryPanel(
         modifier.carPanel(20.dp, CarColors.SurfaceHigh, inner = true).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(stringResource(R.string.obd_battery), color = CarColors.TextDim, fontSize = 16.sp)
+        Text(stringResource(R.string.obd_battery), color = CarColors.TextDim, fontSize = CarText.Small)
         Text(v?.let { fmt(it, 1) + " V" } ?: "—", color = CarColors.Text, fontSize = 56.sp, fontWeight = FontWeight.Light)
-        if (label != null) Text(label, color = color, fontSize = 18.sp)
+        if (label != null) Text(label, color = color, fontSize = CarText.Small)
         val percent = st.batteryPercent
         if (percent != null) {
             Box(Modifier.fillMaxWidth().height(14.dp).clip(carShape(7.dp)).background(CarColors.Surface)) {
@@ -173,7 +173,7 @@ private fun BatteryPanel(
             }
         }
         Spacer(Modifier.weight(1f))
-        Text(stringResource(R.string.obd_battery_hint), color = CarColors.TextDim, fontSize = 13.sp)
+        Text(stringResource(R.string.obd_battery_hint), color = CarColors.TextDim, fontSize = CarText.Small)
     }
 }
 
@@ -220,11 +220,11 @@ private fun BigValue(
     modifier: Modifier,
 ) {
     Column(modifier.carPanel(20.dp, CarColors.SurfaceHigh, inner = true).padding(16.dp)) {
-        Text(label, color = CarColors.TextDim, fontSize = 16.sp)
+        Text(label, color = CarColors.TextDim, fontSize = CarText.Small)
         Row {
             Text(value, color = CarColors.Text, fontSize = 64.sp, fontWeight = FontWeight.Light)
             Spacer(Modifier.width(8.dp))
-            Text(unit, color = CarColors.TextDim, fontSize = 18.sp, modifier = Modifier.padding(top = 40.dp))
+            Text(unit, color = CarColors.TextDim, fontSize = CarText.Small, modifier = Modifier.padding(top = 40.dp))
         }
     }
 }
@@ -238,9 +238,9 @@ private fun ValueTile(
     Column(
         Modifier.width(200.dp).carPanel(18.dp, CarColors.SurfaceHigh, inner = true).padding(14.dp),
     ) {
-        Text(label, color = CarColors.TextDim, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(label, color = CarColors.TextDim, fontSize = CarText.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(value, color = CarColors.Text, fontSize = 26.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (sub != null) Text(sub, color = CarColors.TextDim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (sub != null) Text(sub, color = CarColors.TextDim, fontSize = CarText.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

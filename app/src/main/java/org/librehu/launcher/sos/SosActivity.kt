@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import org.librehu.launcher.R
 import org.librehu.launcher.ui.CarColors
+import org.librehu.launcher.ui.CarText
 import org.librehu.launcher.ui.CarTheme
 import kotlin.math.abs
 
@@ -201,7 +202,7 @@ class SosActivity : ComponentActivity() {
                     }
                 } else {
                     Text(stringResource(R.string.sos_title), color = SOS_RED, fontSize = 34.sp, fontWeight = FontWeight.Bold)
-                    if (test) Text(stringResource(R.string.sos_test_banner), color = CarColors.TextDim, fontSize = 16.sp)
+                    if (test) Text(stringResource(R.string.sos_test_banner), color = CarColors.TextDim, fontSize = CarText.Small)
                 }
                 BigButton(Icons.Default.Call, stringResource(R.string.sos_call_number, s.number), SOS_RED, Color.White) { call(s.number) }
                 for (c in s.contacts) {
@@ -211,11 +212,11 @@ class SosActivity : ComponentActivity() {
                     Text(
                         status.value,
                         color = CarColors.TextDim,
-                        fontSize = 16.sp,
+                        fontSize = CarText.Small,
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
-                Text(stringResource(R.string.sos_bt_hint), color = CarColors.TextDim, fontSize = 14.sp)
+                Text(stringResource(R.string.sos_bt_hint), color = CarColors.TextDim, fontSize = CarText.Small)
                 BigButton(null, stringResource(R.string.close), CarColors.Surface, CarColors.TextDim) { finish() }
             }
             Column(
@@ -225,7 +226,7 @@ class SosActivity : ComponentActivity() {
                 Card(Icons.Default.LocationOn, stringResource(R.string.sos_position)) {
                     val l = location.value
                     if (l == null) {
-                        Text(stringResource(R.string.sos_position_searching), color = CarColors.TextDim, fontSize = 18.sp)
+                        Text(stringResource(R.string.sos_position_searching), color = CarColors.TextDim, fontSize = CarText.Small)
                     } else {
                         Text(
                             "%.5f, %.5f".format(l.latitude, l.longitude),
@@ -238,7 +239,7 @@ class SosActivity : ComponentActivity() {
                         Text(
                             stringResource(R.string.sos_position_detail, l.accuracy.toInt(), age),
                             color = CarColors.TextDim,
-                            fontSize = 15.sp,
+                            fontSize = CarText.Small,
                         )
                     }
                 }
@@ -259,10 +260,10 @@ class SosActivity : ComponentActivity() {
                                 stringResource(R.string.sos_own_number_hint)
                             },
                             color = CarColors.TextDim,
-                            fontSize = 15.sp,
+                            fontSize = CarText.Small,
                         )
                     } else {
-                        Text(stringResource(R.string.sos_own_number_none), color = CarColors.TextDim, fontSize = 18.sp)
+                        Text(stringResource(R.string.sos_own_number_none), color = CarColors.TextDim, fontSize = CarText.Small)
                     }
                 }
                 // The car as LibreHU-service describes it (make, model, colour, plate), then what was typed here.
@@ -321,7 +322,7 @@ class SosActivity : ComponentActivity() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(icon, null, tint = CarColors.Accent, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(title, color = CarColors.Accent, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                Text(title, color = CarColors.Accent, fontSize = CarText.Small, fontWeight = FontWeight.Medium)
             }
             Box(Modifier.height(4.dp))
             content()

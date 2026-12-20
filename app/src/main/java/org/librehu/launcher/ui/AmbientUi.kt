@@ -621,7 +621,7 @@ private fun BoxScope.MediaWidget(
         Cover(p, Modifier.weight(1f, fill = false).aspectRatio(1f).heightIn(max = 180.dp))
         Spacer(Modifier.height(12.dp))
         Text(p?.title ?: stringResource(R.string.factory_no_media), color = LIGHT, fontSize = 22.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        if (!p?.subtitle.isNullOrEmpty()) Text(p!!.subtitle, color = DIM, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (!p?.subtitle.isNullOrEmpty()) Text(p!!.subtitle, color = DIM, fontSize = CarText.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(8.dp))
         Transport(p?.playing == true, actions, small = true)
     }
@@ -829,7 +829,7 @@ private fun AmbientLightPage(actions: LauncherActions) {
                 ) { if (on) Icon(Icons.Outlined.Check, null, tint = Color.White, modifier = Modifier.size(48.dp)) }
             }
         }
-        Text(stringResource(R.string.ambient_light_hint), color = DIM, fontSize = 17.sp, fontWeight = FontWeight.Light)
+        Text(stringResource(R.string.ambient_light_hint), color = DIM, fontSize = CarText.Small, fontWeight = FontWeight.Light)
     }
 }
 
@@ -930,7 +930,7 @@ private fun AmbientApps(
             ) {
                 Image(app.icon, null, modifier = Modifier.size(64.dp))
                 Spacer(Modifier.height(10.dp))
-                Text(app.label, color = LIGHT, fontSize = 19.sp, fontWeight = FontWeight.Light, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(app.label, color = LIGHT, fontSize = CarText.Small, fontWeight = FontWeight.Light, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -1122,7 +1122,7 @@ private fun AmbientPlayback(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Outlined.Person, null, tint = LIGHT, modifier = Modifier.size(20.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text(p.subtitle, color = LIGHT, fontSize = 18.sp, fontWeight = FontWeight.Light, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(p.subtitle, color = LIGHT, fontSize = CarText.Small, fontWeight = FontWeight.Light, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                         Spacer(Modifier.height(20.dp))
@@ -1203,13 +1203,13 @@ private fun ProgressLine(np: NowPlaying) {
     }
     val f = (position.toFloat() / np.durationMs).coerceIn(0f, 1f)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(time(position), color = LIGHT, fontSize = 15.sp, fontWeight = FontWeight.Light)
+        Text(time(position), color = LIGHT, fontSize = CarText.Small, fontWeight = FontWeight.Light)
         Spacer(Modifier.width(8.dp))
         Box(Modifier.weight(1f).height(12.dp).border(BorderStroke(1.dp, CarColors.Accent)).padding(2.dp)) {
             Box(Modifier.fillMaxWidth(f).fillMaxHeight().background(CarColors.Accent))
         }
         Spacer(Modifier.width(8.dp))
-        Text(time(np.durationMs), color = LIGHT, fontSize = 15.sp, fontWeight = FontWeight.Light)
+        Text(time(np.durationMs), color = LIGHT, fontSize = CarText.Small, fontWeight = FontWeight.Light)
     }
 }
 

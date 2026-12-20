@@ -210,7 +210,7 @@ fun GpsStatusView(onAskPermission: () -> Unit) {
         Icon(icon, stringResource(R.string.gps_status), tint = tint, modifier = Modifier.size(20.dp))
         if (text.isNotEmpty()) {
             Spacer(Modifier.width(3.dp))
-            Text(text, color = CarColors.TextDim, fontSize = 13.sp)
+            Text(text, color = CarColors.TextDim, fontSize = CarText.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -251,7 +251,7 @@ fun PowerMenu(
                 Text(
                     stringResource(R.string.power_hint),
                     color = CarColors.TextDim,
-                    fontSize = 13.sp,
+                    fontSize = CarText.Small,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -285,6 +285,6 @@ private fun PowerButton(
         val color = if (selected) CarColors.OnAccent else CarColors.Text
         Icon(icon, null, tint = color, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(12.dp))
-        Text(label, color = color, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+        Text(label, color = color, fontSize = CarText.Small, fontWeight = FontWeight.Medium)
     }
 }
