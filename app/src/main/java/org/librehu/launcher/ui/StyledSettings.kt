@@ -1,6 +1,5 @@
 package org.librehu.launcher.ui
 
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,7 +18,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Undo
@@ -32,13 +33,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.librehu.launcher.R
 
 /*
  * Settings drawn in the factory (MIB) and ambient (LHU-Link) styles. The pages stay the same composables; their
@@ -82,9 +87,11 @@ internal fun StyledSettingsFrame(
 ) {
     val look = settingLook
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = CAR_TARGET).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (open != null) {
-                FramedKey(onClick = { onOpen(null) }) { Icon(Icons.AutoMirrored.Outlined.Undo, null, tint = Color.White, modifier = Modifier.size(28.dp)) }
+                FramedKey(onClick = { onOpen(null) }) {
+                    Icon(Icons.AutoMirrored.Outlined.Undo, stringResource(R.string.ambient_back), tint = Color.White, modifier = Modifier.size(28.dp))
+                }
                 Spacer(Modifier.width(18.dp))
             }
             Text(
@@ -135,6 +142,7 @@ private fun StyledEntry(
 @Composable
 internal fun LightBar(
     onClick: (() -> Unit)?,
+    checked: Boolean? = null,
     content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -142,9 +150,9 @@ internal fun LightBar(
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 72.dp)
+            .heightIn(min = CAR_TARGET)
             .background(Brush.verticalGradient(if (pressed) listOf(BAR_LIGHT_BOTTOM, Color(0xFFAFB0B2)) else listOf(BAR_LIGHT_TOP, BAR_LIGHT_BOTTOM)))
-            .then(if (onClick != null) Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.carFocus().carClick(interaction, checked, onClick) else Modifier)
             .padding(horizontal = 24.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
@@ -155,6 +163,7 @@ internal fun LightBar(
 @Composable
 internal fun AmbientRow(
     onClick: (() -> Unit)?,
+    checked: Boolean? = null,
     content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -166,7 +175,7 @@ internal fun AmbientRow(
                 .fillMaxWidth()
                 .heightIn(min = 76.dp)
                 .drawBehind { if (pressed) drawRect(Brush.verticalGradient(listOf(Color.Transparent, accent.copy(alpha = 0.6f)))) }
-                .then(if (onClick != null) Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick) else Modifier)
+                .then(if (onClick != null) Modifier.carFocus().carClick(interaction, checked, onClick) else Modifier)
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             content = content,
@@ -179,6 +188,7 @@ internal fun AmbientRow(
 @Composable
 internal fun FramedKey(
     selected: Boolean = false,
+    role: Role = Role.Button,
     onClick: () -> Unit,
     content: @Composable () -> Unit,
 ) {
@@ -196,12 +206,30 @@ internal fun FramedKey(
                 .border(BorderStroke(1.dp, accent))
         }
     Box(
-        m.heightIn(min = 56.dp).clickable(interactionSource = interaction, indication = null, onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
+        m
+            .heightIn(min = CAR_TARGET)
+            .widthIn(min = CAR_TARGET)
+            .carFocus()
+            .carSelected(selected)
+            .clickable(interactionSource = interaction, indication = null, role = role, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) { content() }
 }
 
 private fun Color.compositeOverBlack(): Color = Color(red * alpha, green * alpha, blue * alpha, 1f)
+
+/** A button, or a check box / switch when [checked] is given: one focus stop that says its state (WCAG 4.1.2). */
+private fun Modifier.carClick(
+    interaction: MutableInteractionSource,
+    checked: Boolean?,
+    onClick: () -> Unit,
+): Modifier =
+    if (checked == null) {
+        clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick)
+    } else {
+        toggleable(value = checked, interactionSource = interaction, indication = null, role = Role.Switch) { onClick() }
+    }
 
 /** Section title of a page. */
 @Composable
@@ -223,7 +251,7 @@ internal fun StyledChoice(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    FramedKey(selected, onClick) {
+    FramedKey(selected, Role.RadioButton, onClick) {
         Text(
             label,
             // Factory: the chosen key in the accent colour; ambient: lit from the bottom, its text stays white.
@@ -244,7 +272,7 @@ internal fun StyledSwitch(
     onChange: (Boolean) -> Unit,
 ) {
     if (settingLook == SettingLook.FACTORY) {
-        LightBar({ onChange(!checked) }) {
+        LightBar({ onChange(!checked) }, checked) {
             Column(Modifier.weight(1f)) {
                 Text(title, color = BAR_TEXT, fontFamily = FactoryFont, fontSize = 24.sp)
                 if (subtitle != null) Text(subtitle, color = BAR_VALUE, fontFamily = FactoryFont, fontSize = 16.sp)
@@ -255,7 +283,7 @@ internal fun StyledSwitch(
             }
         }
     } else {
-        AmbientRow({ onChange(!checked) }) {
+        AmbientRow({ onChange(!checked) }, checked) {
             Column(Modifier.weight(1f)) {
                 Text(title, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Light)
                 if (subtitle != null) Text(subtitle, color = Color(0xFF98A3B0), fontSize = 15.sp)
@@ -272,7 +300,7 @@ internal fun StyledSwitch(
                             .background(Brush.verticalGradient(0.0225f to Color(0xFF75716C), 0.4581f to Color.Black, 1f to CarColors.Accent.copy(alpha = 0.6f).compositeOverBlack())),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(if (on) "ON" else "OFF", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Light)
+                        Text(stringResource(if (on) R.string.styled_on else R.string.styled_off), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Light)
                         if (active) {
                             Box(
                                 Modifier

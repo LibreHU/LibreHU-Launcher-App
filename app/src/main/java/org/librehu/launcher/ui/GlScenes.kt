@@ -53,11 +53,14 @@ internal fun GlWallpaper(kind: WallpaperKind) {
         val dark = CarColors.palette.dark
         SideEffect { renderer.setColors(accent, background, dark) }
         val ticker = remember { FrameTicker(view, renderer.fps) }
+        val still = animationsOff()
         WhileResumed(
             kind,
             onResume = {
                 view.onResume()
-                ticker.start()
+                // Animations off: one frame, no ticker (the picture stays still).
+                renderer.still = still
+                if (still) view.requestRender() else ticker.start()
             },
             onPause = {
                 ticker.stop()
@@ -111,6 +114,9 @@ internal class GlSceneRenderer(
     private var width = 1
     private var height = 1
     private val start = SystemClock.uptimeMillis()
+
+    /** Animations off: the scene time of the one still frame (see [animationsOff]). */
+    @Volatile var still = false
     private val quad: FloatBuffer =
         ByteBuffer
             .allocateDirect(8 * 4)
@@ -176,7 +182,7 @@ internal class GlSceneRenderer(
 
     override fun onDrawFrame(gl: GL10?) {
         if (program == 0) return
-        val s = (SystemClock.uptimeMillis() - start) / 1000f
+        val s = if (still) STILL_SECONDS else (SystemClock.uptimeMillis() - start) / 1000f
         val c = colors
         GLES20.glUseProgram(program)
         GLES20.glUniform2f(GLES20.glGetUniformLocation(program, "uRes"), width.toFloat(), height.toFloat())

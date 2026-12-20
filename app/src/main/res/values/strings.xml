@@ -742,4 +742,11 @@
     <string name="info_others">Code, resources and data of other projects</string>
     <string name="info_others_hint">Tap one to read its licence.</string>
     <string name="info_close">Close</string>
+    <string name="control_center_open">Open the control centre</string>
+    <string name="standby_open">Show the standby clock</string>
+    <string name="force_stop_again">Press again to force stop</string>
+    <string name="gps_sats">%1$d sat.</string>
+    <string name="ambient_music">Music</string>
+    <string name="styled_on">ON</string>
+    <string name="styled_off">OFF</string>
 </resources>

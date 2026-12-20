@@ -741,4 +741,11 @@
     <string name="info_others">Kode, sumber daya, dan data proyek lain</string>
     <string name="info_others_hint">Ketuk salah satu untuk membaca lisensinya.</string>
     <string name="info_close">Tutup</string>
+    <string name="control_center_open">Buka pusat kontrol</string>
+    <string name="standby_open">Tampilkan jam siaga</string>
+    <string name="force_stop_again">Tekan lagi untuk paksa berhenti</string>
+    <string name="gps_sats">%1$d sat.</string>
+    <string name="ambient_music">Musik</string>
+    <string name="styled_on">NYALA</string>
+    <string name="styled_off">MATI</string>
 </resources>

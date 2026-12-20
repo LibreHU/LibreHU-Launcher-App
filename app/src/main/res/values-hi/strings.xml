@@ -741,4 +741,11 @@
     <string name="info_others">दूसरी परियोजनाओं का कोड, संसाधन और डेटा</string>
     <string name="info_others_hint">लाइसेंस पढ़ने के लिए किसी एक पर टैप करें।</string>
     <string name="info_close">बंद करें</string>
+    <string name="control_center_open">नियंत्रण केंद्र खोलें</string>
+    <string name="standby_open">स्टैंडबाय घड़ी दिखाएँ</string>
+    <string name="force_stop_again">ज़बरदस्ती रोकने के लिए फिर से दबाएँ</string>
+    <string name="gps_sats">%1$d उपग्रह</string>
+    <string name="ambient_music">संगीत</string>
+    <string name="styled_on">चालू</string>
+    <string name="styled_off">बंद</string>
 </resources>

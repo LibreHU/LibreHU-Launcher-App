@@ -11,6 +11,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,6 +50,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -64,6 +69,7 @@ import org.librehu.launcher.standby.StandbyFace
 import org.librehu.launcher.standby.StandbyStore
 import org.librehu.launcher.ui.CarColors
 import org.librehu.launcher.ui.CarTheme
+import org.librehu.launcher.ui.carFocus
 import kotlin.math.roundToInt
 
 /**
@@ -218,6 +224,7 @@ class LockActivity : ComponentActivity() {
         }
     }
 
+    @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     @Composable
     private fun SlideToUnlock(onUnlock: () -> Unit) {
         BoxWithConstraints(
@@ -233,11 +240,13 @@ class LockActivity : ComponentActivity() {
             val thumb = 72.dp
             val maxPx = with(density) { (maxWidth - thumb - 8.dp).toPx() }
             var x by remember { mutableFloatStateOf(0f) }
+            // After the round key, not under it (audit 05/12: « …ser pour déverrouiller »); fades while sliding.
             Text(
                 stringResource(R.string.lock_slide),
-                color = org.librehu.launcher.ui.nightLook().text.copy(alpha = 0.8f),
+                color = org.librehu.launcher.ui.nightLook().text.copy(alpha = 0.8f * (1f - if (maxPx > 0f) x / maxPx else 0f)),
                 fontSize = 20.sp,
-                modifier = Modifier.align(Alignment.Center),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.align(Alignment.Center).padding(start = thumb + 12.dp, end = 16.dp),
             )
             Box(
                 Modifier
@@ -245,7 +254,13 @@ class LockActivity : ComponentActivity() {
                     .size(thumb)
                     .clip(CircleShape)
                     .background(CarColors.Accent)
-                    .pointerInput(maxPx) {
+                    // Dragging is not the only way (WCAG 2.5.7): a long press unlocks too, TalkBack included.
+                    .combinedClickable(
+                        onClickLabel = stringResource(R.string.lock_slide),
+                        onClick = { wake() },
+                        onLongClickLabel = stringResource(R.string.lock_slide),
+                        onLongClick = onUnlock,
+                    ).pointerInput(maxPx) {
                         detectHorizontalDragGestures(
                             onDragEnd = { if (x > maxPx * 0.85f) onUnlock() else x = 0f },
                             onDragCancel = { x = 0f },
@@ -256,7 +271,7 @@ class LockActivity : ComponentActivity() {
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Default.LockOpen, null, tint = CarColors.OnAccent, modifier = Modifier.size(34.dp))
+                Icon(Icons.Default.LockOpen, stringResource(R.string.lock_slide), tint = CarColors.OnAccent, modifier = Modifier.size(34.dp))
             }
         }
     }
@@ -288,6 +303,7 @@ class LockActivity : ComponentActivity() {
                     color = if (wrong) Color(0xFFF28B82) else night.text,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Medium,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Assertive },
                 )
             }
             val rows = listOf(listOf("1", "2", "3", "4", "5"), listOf("6", "7", "8", "9", "0"))
@@ -296,10 +312,11 @@ class LockActivity : ComponentActivity() {
                     for (d in row) {
                         Box(
                             Modifier
-                                .size(64.dp)
+                                .size(org.librehu.launcher.ui.CAR_TARGET)
                                 .clip(CircleShape)
                                 .background(night.key)
-                                .clickable {
+                                .carFocus(CircleShape)
+                                .clickable(role = Role.Button) {
                                     wake()
                                     wrong = false
                                     typed += d
@@ -315,9 +332,10 @@ class LockActivity : ComponentActivity() {
             }
             Box(
                 Modifier
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(24.dp))
-                    .clickable { typed = typed.dropLast(1) }
+                    .height(org.librehu.launcher.ui.CAR_TARGET)
+                    .clip(RoundedCornerShape(38.dp))
+                    .carFocus(RoundedCornerShape(38.dp))
+                    .clickable(role = Role.Button) { typed = typed.dropLast(1) }
                     .padding(horizontal = 20.dp),
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.AutoMirrored.Filled.Backspace, stringResource(R.string.lock_erase), tint = night.text) }

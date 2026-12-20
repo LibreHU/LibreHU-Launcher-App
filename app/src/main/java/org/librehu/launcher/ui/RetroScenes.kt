@@ -126,8 +126,10 @@ private val DEMO =
 /** Seconds since the scene started, refreshed [FPS] times a second. */
 @Composable
 private fun seconds(): State<Float> {
-    val state = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) {
+    val state = remember { mutableFloatStateOf(STILL_SECONDS) }
+    val still = animationsOff()
+    LaunchedEffect(still) {
+        if (still) return@LaunchedEffect
         val start = SystemClock.uptimeMillis()
         while (true) {
             withFrameMillis { state.floatValue = (SystemClock.uptimeMillis() - start) / 1000f }
@@ -136,6 +138,9 @@ private fun seconds(): State<Float> {
     }
     return state
 }
+
+/** Scene time shown when animations are off: far enough in for every scene to be filled. */
+internal const val STILL_SECONDS = 8f
 
 /** What a scene keeps from one frame to the next (peaks of the analyser, the rally's dust). */
 internal class SceneState {

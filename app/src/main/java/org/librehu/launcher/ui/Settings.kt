@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,9 +21,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -50,8 +55,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -169,7 +176,7 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(stringResource(R.string.settings), color = CarColors.Text, fontSize = 26.sp, fontWeight = FontWeight.Medium)
-        SettingChoices(SettingsTab.entries.map { it to stringResource(it.label) }, tab) { tab = it }
+        SettingTabs(SettingsTab.entries.map { it to stringResource(it.label) }, tab) { tab = it }
         page(tab)
         Spacer(Modifier.height(8.dp))
     }
@@ -978,7 +985,9 @@ private fun HiddenAppsDialog(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clickable { onChange(app.key, app.key !in hidden) }
+                            .heightIn(min = CAR_TARGET)
+                            .carFocus()
+                            .toggleable(value = app.key !in hidden, role = Role.Switch) { shown -> onChange(app.key, !shown) }
                             .padding(vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -987,7 +996,7 @@ private fun HiddenAppsDialog(
                         Text(app.label, color = CarColors.Text, fontSize = 18.sp, modifier = Modifier.weight(1f))
                         Switch(
                             checked = app.key !in hidden,
-                            onCheckedChange = { shown -> onChange(app.key, !shown) },
+                            onCheckedChange = null,
                             colors = SwitchDefaults.colors(checkedTrackColor = CarColors.Accent, checkedThumbColor = CarColors.OnAccent),
                         )
                     }
@@ -1021,11 +1030,57 @@ fun SettingChoice(
         fontWeight = FontWeight.Medium,
         modifier =
             Modifier
+                .heightIn(min = CAR_TARGET)
                 .clip(RoundedCornerShape(50))
                 .background(if (selected) CarColors.Accent else CarColors.SurfaceHigh)
-                .clickable(onClick = onClick)
-                .padding(horizontal = 24.dp, vertical = 14.dp),
+                .carFocus(RoundedCornerShape(50))
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .padding(horizontal = 24.dp, vertical = 14.dp)
+                .wrapContentHeight(Alignment.CenterVertically),
     )
+}
+
+/**
+ * The pages of the settings: one line of tabs that scrolls sideways, the open one underlined in the accent colour.
+ * Not drawn like the choices of a setting (audit 05/12: same pills, on two lines, « where am I » read as « what I chose »).
+ */
+@Composable
+fun <T> SettingTabs(
+    tabs: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        for ((value, label) in tabs) {
+            val open = value == selected
+            Column(
+                Modifier
+                    .heightIn(min = CAR_TARGET)
+                    .clip(RoundedCornerShape(12.dp))
+                    .carFocus(RoundedCornerShape(12.dp))
+                    .selectable(selected = open, role = Role.Tab) { onSelect(value) }
+                    .padding(horizontal = 18.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(
+                    label,
+                    color = if (open) CarColors.Accent else CarColors.TextDim,
+                    fontSize = 20.sp,
+                    fontWeight = if (open) FontWeight.SemiBold else FontWeight.Medium,
+                    maxLines = 1,
+                )
+                Spacer(Modifier.height(6.dp))
+                Box(Modifier.width(48.dp).height(3.dp).clip(RoundedCornerShape(50)).background(if (open) CarColors.Accent else Color.Transparent))
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -1035,7 +1090,7 @@ fun <T> SettingChoices(
     selected: T,
     onSelect: (T) -> Unit,
 ) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         for ((value, label) in options) SettingChoice(label, value == selected) { onSelect(value) }
     }
 }
@@ -1052,8 +1107,11 @@ fun SettingSwitch(
         modifier =
             Modifier
                 .fillMaxWidth()
+                .heightIn(min = CAR_TARGET)
                 .clip(RoundedCornerShape(16.dp))
-                .clickable { onChange(!checked) }
+                .carFocus(RoundedCornerShape(16.dp))
+                // One stop that says its state; the Switch only draws it (audit 05/12: two stops, line without state).
+                .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
                 .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1064,7 +1122,7 @@ fun SettingSwitch(
         Spacer(Modifier.width(16.dp))
         Switch(
             checked = checked,
-            onCheckedChange = onChange,
+            onCheckedChange = null,
             colors = SwitchDefaults.colors(checkedTrackColor = CarColors.Accent, checkedThumbColor = CarColors.OnAccent),
         )
     }

@@ -62,10 +62,14 @@ fun Spectrum(
         renderer.setColors(edge, middle, center, background)
     }
     val capture = remember { SpectrumAudio(renderer, context) }
+    val still = animationsOff()
     WhileResumed(
         audio,
         onResume = {
+            // Animations off: the bars are drawn once, not 60 times a second (audit 05/12/2026).
+            view.renderMode = if (still) GLSurfaceView.RENDERMODE_WHEN_DIRTY else GLSurfaceView.RENDERMODE_CONTINUOUSLY
             view.onResume()
+            if (still) view.requestRender()
             when {
                 audio && capture.allowed(context) -> capture.start()
                 audio -> capture.stop(SpectrumAudio.Kind.NO_PERMISSION)

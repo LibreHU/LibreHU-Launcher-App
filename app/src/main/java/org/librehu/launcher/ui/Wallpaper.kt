@@ -45,16 +45,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import java.io.File
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.librehu.launcher.data.ThemeStore
 import org.librehu.launcher.data.WallpaperKind
+import java.io.File
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.random.Random
 
 /**
  * Launcher background. Pictures, GIF / WebP and videos get a scrim so that the cards stay readable; the built-in
@@ -354,8 +354,10 @@ private fun loop(
     ms: Int,
     fps: Int = WALLPAPER_FPS,
 ): State<Float> {
-    val state = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(ms, fps) {
+    val state = remember { mutableFloatStateOf(STILL_PHASE) }
+    val still = animationsOff()
+    LaunchedEffect(ms, fps, still) {
+        if (still) return@LaunchedEffect
         val start = SystemClock.uptimeMillis()
         while (true) {
             withFrameMillis { state.floatValue = ((SystemClock.uptimeMillis() - start) % ms) / ms.toFloat() }
@@ -366,6 +368,9 @@ private fun loop(
 }
 
 private const val WALLPAPER_FPS = 20
+
+/** Where a looping wallpaper stops when animations are off (a quarter of the loop: never an empty first frame). */
+private const val STILL_PHASE = 0.25f
 
 /** Slow coloured glows drifting around, like northern lights. */
 @Composable

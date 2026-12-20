@@ -1,6 +1,5 @@
 package org.librehu.launcher.ui
 
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.RepeatMode
@@ -22,10 +21,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -51,6 +53,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -388,7 +391,7 @@ fun TpmsScreen() {
                 scope.launch {
                     val error = withContext(Dispatchers.IO) { tpms.setCarImage(uri, pickDark) }
                     if (error != null) {
-                        Toast.makeText(context, context.getString(R.string.tpms_car_failed) + " ($error)", Toast.LENGTH_LONG).show()
+                        CarNotice.error(context.getString(R.string.tpms_car_failed) + " ($error)")
                     }
                 }
             }
@@ -793,9 +796,12 @@ private fun Pill(
         textAlign = TextAlign.Center,
         modifier =
             Modifier
+                .heightIn(min = CAR_TARGET)
                 .clip(RoundedCornerShape(50))
                 .background(if (selected) CarColors.Accent else CarColors.SurfaceHigh)
-                .clickable(onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .carFocus(RoundedCornerShape(50))
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .wrapContentHeight(Alignment.CenterVertically),
     )
 }
