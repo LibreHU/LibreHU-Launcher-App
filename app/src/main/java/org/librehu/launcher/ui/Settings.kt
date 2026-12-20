@@ -635,7 +635,7 @@ private fun StandbyObdSettings(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(CarColors.SurfaceHigh).padding(start = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("${i + 1}.  " + obdClockName(key), color = CarColors.Text, fontSize = 18.sp, modifier = Modifier.weight(1f))
+            Text("${i + 1}.  " + obdClockName(key), color = CarColors.Text, fontSize = CarText.Small, modifier = Modifier.weight(1f))
             if (i > 0) {
                 IconButton(onClick = {
                     update { it.copy(obdValues = it.obdValues.toMutableList().apply { add(i - 1, removeAt(i)) }) }
@@ -672,7 +672,7 @@ private fun StandbyObdSettings(
                         Text(
                             name + if (key.startsWith("car:")) "  (" + key.removePrefix("car:").substringBefore('/') + ")" else "",
                             color = CarColors.Text,
-                            fontSize = 18.sp,
+                            fontSize = CarText.Small,
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
@@ -811,8 +811,8 @@ fun SosSettingsPage(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text(c.name.ifBlank { c.number }, color = CarColors.Text, fontSize = 18.sp)
-                Text(c.number, color = CarColors.TextDim, fontSize = 14.sp)
+                Text(c.name.ifBlank { c.number }, color = CarColors.Text, fontSize = CarText.Small)
+                Text(c.number, color = CarColors.TextDim, fontSize = CarText.Small)
             }
             Icon(
                 Icons.Default.Delete,
@@ -837,7 +837,7 @@ fun SosSettingsPage(
         ) {
             Icon(Icons.Default.Add, null, tint = CarColors.Accent)
             Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.sos_add_contact), color = CarColors.Text, fontSize = 18.sp)
+            Text(stringResource(R.string.sos_add_contact), color = CarColors.Text, fontSize = CarText.Small)
         }
     }
     if (full) {
@@ -1001,7 +1001,7 @@ private fun HiddenAppsDialog(
                     ) {
                         Image(app.icon, null, Modifier.size(40.dp))
                         Spacer(Modifier.width(14.dp))
-                        Text(app.label, color = CarColors.Text, fontSize = 18.sp, modifier = Modifier.weight(1f))
+                        Text(app.label, color = CarColors.Text, fontSize = CarText.Small, modifier = Modifier.weight(1f))
                         Switch(
                             checked = app.key !in hidden,
                             onCheckedChange = null,
@@ -1018,11 +1018,11 @@ private fun HiddenAppsDialog(
 @Composable
 fun SettingSection(title: String) {
     if (settingLook != SettingLook.MATERIAL) return StyledSection(title)
-    Text(title, color = CarColors.Accent, fontSize = 18.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 12.dp))
+    Text(title, color = CarColors.Accent, fontSize = CarText.Small, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 12.dp))
 }
 
 @Composable
-fun SettingHint(text: String) = Text(text, color = CarColors.TextDim, fontSize = 15.sp)
+fun SettingHint(text: String) = Text(text, color = CarColors.TextDim, fontSize = CarText.Small)
 
 @Composable
 fun SettingChoice(
@@ -1034,7 +1034,7 @@ fun SettingChoice(
     Text(
         label,
         color = if (selected) CarColors.OnAccent else CarColors.Text,
-        fontSize = 18.sp,
+        fontSize = CarText.Small,
         fontWeight = FontWeight.Medium,
         modifier =
             Modifier
@@ -1124,8 +1124,8 @@ fun SettingSwitch(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, color = CarColors.Text, fontSize = 18.sp)
-            if (subtitle != null) Text(subtitle, color = CarColors.TextDim, fontSize = 14.sp)
+            Text(title, color = CarColors.Text, fontSize = CarText.Small)
+            if (subtitle != null) Text(subtitle, color = CarColors.TextDim, fontSize = CarText.Small)
         }
         Spacer(Modifier.width(16.dp))
         Switch(
@@ -1221,7 +1221,7 @@ private fun RgbPicker(
         RgbChannel(stringResource(R.string.rgb_blue), b, androidx.compose.ui.graphics.Color.Blue) { v: Int -> b = v },
     )) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(label, color = CarColors.Text, fontSize = 17.sp, modifier = Modifier.width(96.dp))
+            Text(label, color = CarColors.Text, fontSize = CarText.Small, modifier = Modifier.width(96.dp))
             androidx.compose.material3.Slider(
                 value = value.toFloat(),
                 onValueChange = { set(it.toInt()) },
@@ -1235,7 +1235,7 @@ private fun RgbPicker(
                     ),
                 modifier = Modifier.weight(1f),
             )
-            Text("$value", color = CarColors.TextDim, fontSize = 16.sp, modifier = Modifier.width(48.dp))
+            Text("$value", color = CarColors.TextDim, fontSize = CarText.Small, modifier = Modifier.width(48.dp))
         }
     }
 }

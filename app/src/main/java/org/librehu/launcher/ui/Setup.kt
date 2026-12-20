@@ -204,8 +204,8 @@ private fun SetupItem(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, color = CarColors.Text, fontSize = 18.sp)
-            Text(hint, color = CarColors.TextDim, fontSize = 14.sp)
+            Text(title, color = CarColors.Text, fontSize = CarText.Small)
+            Text(hint, color = CarColors.TextDim, fontSize = CarText.Small)
         }
         Spacer(Modifier.size(12.dp))
         SettingChoice(stringResource(R.string.setup_open), false, onClick)
@@ -272,8 +272,8 @@ private fun PhoneAppQr() {
             Spacer(Modifier.size(16.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.setup_phone_app), color = CarColors.Text, fontSize = 18.sp)
-            Text(stringResource(R.string.setup_phone_app_hint), color = CarColors.TextDim, fontSize = 14.sp)
+            Text(stringResource(R.string.setup_phone_app), color = CarColors.Text, fontSize = CarText.Small)
+            Text(stringResource(R.string.setup_phone_app_hint), color = CarColors.TextDim, fontSize = CarText.Small)
         }
     }
 }
@@ -343,26 +343,26 @@ private fun PhoneAppPairing(qrCode: Boolean) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(stringResource(R.string.setup_bridge_title), color = CarColors.Text, fontSize = 18.sp)
+        Text(stringResource(R.string.setup_bridge_title), color = CarColors.Text, fontSize = CarText.Small)
         if (!available) {
-            Text(stringResource(R.string.setup_bridge_no_service), color = CarColors.TextDim, fontSize = 14.sp)
+            Text(stringResource(R.string.setup_bridge_no_service), color = CarColors.TextDim, fontSize = CarText.Small)
             return@Column
         }
         val b = state ?: return@Column
         val newOnes = b.getStringArray("devices").orEmpty().filter { it !in baseline.orEmpty() }
         if (newOnes.isNotEmpty()) {
-            Text(stringResource(R.string.setup_bridge_paired, newOnes.joinToString(", ")), color = CarColors.Accent, fontSize = 16.sp)
+            Text(stringResource(R.string.setup_bridge_paired, newOnes.joinToString(", ")), color = CarColors.Accent, fontSize = CarText.Small)
         }
         val connected = b.getStringArray("connected").orEmpty()
-        if (connected.isNotEmpty()) Text(stringResource(R.string.setup_bridge_connected, connected.joinToString(", ")), color = CarColors.Accent, fontSize = 15.sp)
+        if (connected.isNotEmpty()) Text(stringResource(R.string.setup_bridge_connected, connected.joinToString(", ")), color = CarColors.Accent, fontSize = CarText.Small)
         if (!b.getBoolean("enabled")) {
-            Text(stringResource(R.string.setup_bridge_off), color = CarColors.TextDim, fontSize = 14.sp)
+            Text(stringResource(R.string.setup_bridge_off), color = CarColors.TextDim, fontSize = CarText.Small)
             SettingChoice(stringResource(R.string.setup_bridge_enable), false) {
                 bridgeCall(context, "enable", extras = android.os.Bundle().apply { putBoolean("on", true) })
             }
         }
         if (qrCode) {
-            Text(stringResource(R.string.setup_bridge_wifi), color = CarColors.TextDim, fontSize = 14.sp)
+            Text(stringResource(R.string.setup_bridge_wifi), color = CarColors.TextDim, fontSize = CarText.Small)
             val text = uri
             if (text == null) {
                 SettingChoice(stringResource(R.string.setup_bridge_show_qr), true) {
@@ -383,7 +383,7 @@ private fun PhoneAppPairing(qrCode: Boolean) {
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         val left = ((b.getLong("until") - now) / 1000).coerceAtLeast(0)
-                        Text(stringResource(R.string.setup_bridge_qr_hint, left / 60, left % 60, fingerprint.take(8)), color = CarColors.TextDim, fontSize = 14.sp)
+                        Text(stringResource(R.string.setup_bridge_qr_hint, left / 60, left % 60, fingerprint.take(8)), color = CarColors.TextDim, fontSize = CarText.Small)
                         SettingChoice(stringResource(R.string.setup_bridge_close_qr), false) {
                             bridgeCall(context, "cancel")
                             uri = null
@@ -392,11 +392,11 @@ private fun PhoneAppPairing(qrCode: Boolean) {
                 }
             }
         }
-        Text(stringResource(R.string.setup_bridge_bt), color = CarColors.TextDim, fontSize = 14.sp)
+        Text(stringResource(R.string.setup_bridge_bt), color = CarColors.TextDim, fontSize = CarText.Small)
         val ids = b.getStringArray("requests").orEmpty()
         val names = b.getStringArray("request_names").orEmpty()
         ids.forEachIndexed { i, id ->
-            Text(stringResource(R.string.setup_bridge_request, names.getOrElse(i) { "?" }), color = CarColors.Text, fontSize = 16.sp)
+            Text(stringResource(R.string.setup_bridge_request, names.getOrElse(i) { "?" }), color = CarColors.Text, fontSize = CarText.Small)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 SettingChoice(stringResource(R.string.setup_bridge_allow), true) {
                     bridgeCall(context, "answer", id, android.os.Bundle().apply { putBoolean("allow", true) })
@@ -443,7 +443,7 @@ private fun RootWarning() {
                 fontWeight = FontWeight.Medium,
             )
         }
-        Text(stringResource(R.string.setup_root_text), color = CarColors.Text, fontSize = 16.sp)
+        Text(stringResource(R.string.setup_root_text), color = CarColors.Text, fontSize = CarText.Small)
         Text(
             when (root.kind) {
                 RootManager.Kind.PROMPT -> stringResource(R.string.setup_root_allow, manager)
@@ -452,7 +452,7 @@ private fun RootWarning() {
                 RootManager.Kind.NONE -> stringResource(R.string.setup_root_allow_none)
             },
             color = CarColors.TextDim,
-            fontSize = 15.sp,
+            fontSize = CarText.Small,
         )
         root.pkg?.let { pkg -> context.packageManager.getLaunchIntentForPackage(pkg) }?.let { open ->
             if (root.kind == RootManager.Kind.ALLOWLIST) {
@@ -478,7 +478,7 @@ private fun RootWarning() {
             val r = results[pkg] ?: continue
             if (r == RootGrants.Result.NOT_INSTALLED) continue
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(name, color = CarColors.Text, fontSize = 16.sp, modifier = Modifier.weight(1f))
+                Text(name, color = CarColors.Text, fontSize = CarText.Small, modifier = Modifier.weight(1f))
                 val status =
                     when (r) {
                         RootGrants.Result.WAITING -> R.string.setup_root_waiting
@@ -497,7 +497,7 @@ private fun RootWarning() {
                             RootGrants.Result.DENIED, RootGrants.Result.NO_ANSWER, RootGrants.Result.OUTDATED -> Color(0xFFF44336)
                             else -> CarColors.TextDim
                         },
-                    fontSize = 15.sp,
+                    fontSize = CarText.Small,
                 )
             }
         }

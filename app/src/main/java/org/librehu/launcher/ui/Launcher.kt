@@ -379,12 +379,9 @@ private fun Rail(
             }
         }
         if (look.showPhoneStatus) PhoneStatusView(compact = true, label = look.phoneLabel, batteryPercent = look.phoneBatteryPercent)
-        if (look.showGps || look.showPower) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (look.showGps) GpsStatusView { actions.requestPermissions(GPS_PERMISSIONS) }
-                if (look.showPower) SmallRailButton(Icons.Default.PowerSettingsNew, R.string.power_title, RAIL_HALF) { powerMenu.value = true }
-            }
-        }
+        // GPS on its own line: « 12 sat. » at 20 sp no longer fits beside the power key in the 104 dp rail.
+        if (look.showGps) GpsStatusView { actions.requestPermissions(GPS_PERMISSIONS) }
+        if (look.showPower) SmallRailButton(Icons.Default.PowerSettingsNew, R.string.power_title) { powerMenu.value = true }
         LimitChip()
         WeatherChip()
         Clock(onClick = { controlCenter.value = true }, onLongClick = actions.standby)
@@ -821,7 +818,7 @@ private fun AndroidAutoCard(
                         .joinToString(" · ")
                         .ifEmpty { stringResource(R.string.aa_card_title) },
                     color = CarColors.TextDim,
-                    fontSize = 15.sp,
+                    fontSize = CarText.Small,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -836,7 +833,7 @@ private fun AndroidAutoCard(
                         },
                     ) + if (aa.transport == "usb" || aa.transport == "wifi") " · " + aa.transport.uppercase() else "",
                     color = CarColors.TextDim,
-                    fontSize = 15.sp,
+                    fontSize = CarText.Small,
                     maxLines = 1,
                 )
             }
@@ -934,7 +931,7 @@ private fun SosCard(
             Text(
                 stringResource(if (sos.longPress) R.string.sos_hold else R.string.sos_tap),
                 color = CarColors.TextDim,
-                fontSize = 15.sp,
+                fontSize = CarText.Small,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -970,7 +967,7 @@ private fun WelcomeCard() {
         )
         Text(DateFormat.getDateInstance(DateFormat.FULL).format(now), color = CarColors.TextDim, fontSize = 24.sp)
         Spacer(Modifier.height(24.dp))
-        Text(stringResource(R.string.main_slot_hint), color = CarColors.TextDim, fontSize = 16.sp)
+        Text(stringResource(R.string.main_slot_hint), color = CarColors.TextDim, fontSize = CarText.Small)
     }
 }
 
@@ -1167,7 +1164,7 @@ private fun EmptySlot(
     ) {
         Icon(icon, null, tint = CarColors.Accent, modifier = Modifier.size(48.dp))
         Spacer(Modifier.height(12.dp))
-        Text(label, color = CarColors.Text, fontSize = 18.sp, textAlign = TextAlign.Center)
+        Text(label, color = CarColors.Text, fontSize = CarText.Small, textAlign = TextAlign.Center)
     }
 }
 
@@ -1197,7 +1194,7 @@ internal fun WidgetPicker(
                         if (icon != null) Image(icon, null, modifier = Modifier.size(40.dp))
                         Spacer(Modifier.width(16.dp))
                         Column {
-                            Text(p.loadLabel(context.packageManager), color = CarColors.Text, fontSize = 18.sp)
+                            Text(p.loadLabel(context.packageManager), color = CarColors.Text, fontSize = CarText.Small)
                             val appLabel =
                                 remember(p) {
                                     runCatching {
@@ -1205,7 +1202,7 @@ internal fun WidgetPicker(
                                         pm.getApplicationLabel(pm.getApplicationInfo(p.provider.packageName, 0)).toString()
                                     }.getOrDefault(p.provider.packageName)
                                 }
-                            Text(appLabel, color = CarColors.TextDim, fontSize = 14.sp)
+                            Text(appLabel, color = CarColors.TextDim, fontSize = CarText.Small)
                         }
                     }
                 }
@@ -1280,7 +1277,7 @@ private fun NowPlayingContent(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(np.subtitle, color = CarColors.TextDim, fontSize = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(np.subtitle, color = CarColors.TextDim, fontSize = CarText.Small, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         if (np.durationMs > 0) SeekBar(np, actions.mediaSeek)
@@ -1336,9 +1333,9 @@ private fun SeekBar(
             modifier = Modifier.fillMaxWidth().height(32.dp),
         )
         Row(Modifier.fillMaxWidth()) {
-            Text(formatTime((shown * duration).toLong()), color = CarColors.TextDim, fontSize = 13.sp)
+            Text(formatTime((shown * duration).toLong()), color = CarColors.TextDim, fontSize = CarText.Small)
             Spacer(Modifier.weight(1f))
-            Text(formatTime(np.durationMs), color = CarColors.TextDim, fontSize = 13.sp)
+            Text(formatTime(np.durationMs), color = CarColors.TextDim, fontSize = CarText.Small)
         }
     }
 }
@@ -1376,7 +1373,7 @@ private fun Hint(
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, null, tint = CarColors.Accent, modifier = Modifier.size(40.dp))
         Spacer(Modifier.height(8.dp))
-        Text(text, color = CarColors.TextDim, fontSize = 16.sp, textAlign = TextAlign.Center)
+        Text(text, color = CarColors.TextDim, fontSize = CarText.Small, textAlign = TextAlign.Center)
     }
 }
 
@@ -1425,7 +1422,7 @@ private fun AppGrid(
                 Text(
                     stringResource(if (hiding) R.string.drawer_hiding_hint else R.string.pin_hint),
                     color = if (hiding) CarColors.Accent else CarColors.TextDim,
-                    fontSize = 14.sp,
+                    fontSize = CarText.Small,
                 )
             }
             if (look.hiddenApps.isNotEmpty() && !hiding) {
@@ -1566,7 +1563,7 @@ private fun GridTile(
             Text(
                 label,
                 color = CarColors.Text,
-                fontSize = 15.sp,
+                fontSize = CarText.Small,
                 maxLines = 2,
                 textAlign = TextAlign.Center,
                 overflow = TextOverflow.Ellipsis,
@@ -1702,6 +1699,6 @@ private fun MenuRow(
     ) {
         Icon(icon, null, tint = CarColors.Accent, modifier = Modifier.size(26.dp))
         Spacer(Modifier.width(16.dp))
-        Text(label, color = CarColors.Text, fontSize = 18.sp)
+        Text(label, color = CarColors.Text, fontSize = CarText.Small)
     }
 }

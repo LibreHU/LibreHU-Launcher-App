@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.librehu.launcher.data.NowPlaying
 import org.librehu.launcher.ui.CarColors
+import org.librehu.launcher.ui.CarText
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
@@ -127,7 +128,7 @@ fun StandbyFace(
                     Text(
                         np.subtitle,
                         color = dim,
-                        fontSize = 18.sp,
+                        fontSize = CarText.Small,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,

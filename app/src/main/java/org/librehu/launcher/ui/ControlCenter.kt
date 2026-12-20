@@ -153,7 +153,7 @@ fun ControlCenter(
                             fontSize = 44.sp,
                             fontWeight = FontWeight.Light,
                         )
-                        Text(DateFormat.getDateInstance(DateFormat.FULL).format(now), color = CarColors.TextDim, fontSize = 18.sp)
+                        Text(DateFormat.getDateInstance(DateFormat.FULL).format(now), color = CarColors.TextDim, fontSize = CarText.Small)
                     }
                     PhoneStatusView(compact = false)
                 }
@@ -176,7 +176,7 @@ fun ControlCenter(
                         Text(
                             stringResource(R.string.cc_brightness_grant),
                             color = CarColors.Accent,
-                            fontSize = 16.sp,
+                            fontSize = CarText.Small,
                             textAlign = TextAlign.Center,
                             modifier =
                                 Modifier
@@ -220,7 +220,7 @@ fun ControlCenter(
                         modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
                         colors = SliderDefaults.colors(thumbColor = CarColors.Accent, activeTrackColor = CarColors.Accent),
                     )
-                    Text("${volume.first}", color = CarColors.TextDim, fontSize = 16.sp, modifier = Modifier.width(32.dp))
+                    Text("${volume.first}", color = CarColors.TextDim, fontSize = CarText.Small, modifier = Modifier.width(44.dp))
                     Icon(
                         Icons.AutoMirrored.Filled.VolumeUp,
                         stringResource(R.string.volume_up),
@@ -350,7 +350,7 @@ private fun CcTile(
         Text(
             label,
             color = if (on) CarColors.OnAccent else CarColors.Text,
-            fontSize = 15.sp,
+            fontSize = CarText.Small,
             maxLines = 2,
             textAlign = TextAlign.Center,
         )
