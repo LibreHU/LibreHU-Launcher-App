@@ -105,14 +105,14 @@ fun TpmsCard(
             Text(
                 stringResource(R.string.tpms_title),
                 color = CarColors.Text,
-                fontSize = 17.sp,
+                fontSize = CarText.Small,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 stringResource(if (st.connected) R.string.tpms_connected else R.string.tpms_disconnected),
                 color = if (st.connected) CarColors.TextDim else AlarmRed,
-                fontSize = 13.sp,
+                fontSize = CarText.Small,
             )
         }
         Spacer(Modifier.height(6.dp))
@@ -155,7 +155,7 @@ private fun MiniTyre(
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
         )
-        Text(r?.let { TpmsManager.formatTemp(it.celsius, s.fahrenheit) } ?: "", color = CarColors.TextDim, fontSize = 13.sp)
+        Text(r?.let { TpmsManager.formatTemp(it.celsius, s.fahrenheit) } ?: "", color = CarColors.TextDim, fontSize = CarText.Small)
     }
 }
 
@@ -416,13 +416,13 @@ fun TpmsScreen() {
                     else -> stringResource(R.string.tpms_plug_hint)
                 },
                 color = if (!s.on || st.connected || s.bleEnabled) CarColors.TextDim else AlarmRed,
-                fontSize = 14.sp,
+                fontSize = CarText.Small,
             )
             if (st.tyres.values.any { it.alarms(s).isNotEmpty() } && s.alarmSound && !st.silenced) {
                 Spacer(Modifier.height(6.dp))
                 Pill(stringResource(R.string.tpms_silence), true) { tpms.silence() }
             }
-            if (st.message.isNotEmpty()) Text(st.message, color = CarColors.Accent, fontSize = 14.sp)
+            if (st.message.isNotEmpty()) Text(st.message, color = CarColors.Accent, fontSize = CarText.Small)
             Spacer(Modifier.height(12.dp))
             Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.SpaceEvenly) {
@@ -652,7 +652,7 @@ private fun BleSensors(
         Pill(stringResource(R.string.tpms_ble_enable), s.bleEnabled) { tpms.updateSettings { it.copy(bleEnabled = !it.bleEnabled) } }
         if (st.bleSeen.isNotEmpty()) Pill(stringResource(R.string.tpms_ble_clear), false) { tpms.forgetSeen() }
     }
-    if (st.bleError.isNotEmpty() && s.bleEnabled) Text(st.bleError, color = AlarmRed, fontSize = 14.sp)
+    if (st.bleError.isNotEmpty() && s.bleEnabled) Text(st.bleError, color = AlarmRed, fontSize = CarText.Small)
     if (!s.bleEnabled) return
     if (st.bleSeen.isEmpty()) Hint(stringResource(R.string.tpms_ble_none))
     val positions = TyrePos.entries.filter { it != TyrePos.SPARE || s.showSpare }
@@ -668,7 +668,7 @@ private fun BleSensors(
                 .padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text("${r.format.name} · ${r.id}", color = CarColors.Text, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            Text("${r.format.name} · ${r.id}", color = CarColors.Text, fontSize = CarText.Small, fontWeight = FontWeight.Medium)
             val battery = r.batteryVolts?.let { "%.1f V".format(it) } ?: r.batteryPercent?.let { "$it %" } ?: "—"
             val age = ((System.currentTimeMillis() - r.time) / 1000).coerceAtLeast(0)
             Text(
@@ -677,7 +677,7 @@ private fun BleSensors(
                     s.unit,
                 )} · ${TpmsManager.formatTemp(r.celsius, s.fahrenheit)} · 🔋 $battery · ${r.rssi} dBm · ${age}s",
                 color = if (r.alarm) AlarmRed else CarColors.TextDim,
-                fontSize = 14.sp,
+                fontSize = CarText.Small,
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 positions.forEach { p ->
@@ -719,7 +719,7 @@ private fun TyreTile(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(10.dp).clip(CircleShape).background(accent))
             Spacer(Modifier.width(8.dp))
-            Text(stringResource(TpmsManager.posLabel(pos)), color = CarColors.TextDim, fontSize = 14.sp)
+            Text(stringResource(TpmsManager.posLabel(pos)), color = CarColors.TextDim, fontSize = CarText.Small)
         }
         Text(
             r?.let { TpmsManager.formatPressure(it.kpa, s.unit) } ?: "—",
@@ -734,11 +734,11 @@ private fun TyreTile(
                 r?.battery?.let { "%.1f V".format(it) },
                 id,
             ).joinToString("  ·  ")
-        if (details.isNotEmpty()) Text(details, color = CarColors.TextDim, fontSize = 13.sp)
+        if (details.isNotEmpty()) Text(details, color = CarColors.TextDim, fontSize = CarText.Small)
         when {
-            pairing -> Text(stringResource(R.string.tpms_pairing_now), color = CarColors.Accent, fontSize = 13.sp)
-            alarms.isNotEmpty() -> Text(alarms.joinToString(", ") { context.getString(it) }, color = AlarmRed, fontSize = 13.sp)
-            stale -> Text(stringResource(R.string.tpms_stale), color = CarColors.TextDim, fontSize = 13.sp)
+            pairing -> Text(stringResource(R.string.tpms_pairing_now), color = CarColors.Accent, fontSize = CarText.Small)
+            alarms.isNotEmpty() -> Text(alarms.joinToString(", ") { context.getString(it) }, color = AlarmRed, fontSize = CarText.Small)
+            stale -> Text(stringResource(R.string.tpms_stale), color = CarColors.TextDim, fontSize = CarText.Small)
         }
     }
 }
@@ -753,8 +753,8 @@ private fun Threshold(
 ) {
     Column {
         Row {
-            Text(label, color = CarColors.Text, fontSize = 16.sp, modifier = Modifier.weight(1f))
-            Text(shown, color = CarColors.Accent, fontSize = 16.sp)
+            Text(label, color = CarColors.Text, fontSize = CarText.Small, modifier = Modifier.weight(1f))
+            Text(shown, color = CarColors.Accent, fontSize = CarText.Small)
         }
         Slider(
             value = value.toFloat(),
@@ -773,12 +773,12 @@ private fun Threshold(
 @Composable
 private fun Section(title: String) {
     if (settingLook != SettingLook.MATERIAL) return StyledSection(title)
-    Text(title, color = CarColors.Accent, fontSize = 18.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 8.dp))
+    Text(title, color = CarColors.Accent, fontSize = CarText.Small, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 8.dp))
 }
 
 @Composable
 private fun Hint(text: String) {
-    Text(text, color = CarColors.TextDim, fontSize = 14.sp)
+    Text(text, color = CarColors.TextDim, fontSize = CarText.Small)
 }
 
 @Composable
@@ -791,7 +791,7 @@ private fun Pill(
     Text(
         label,
         color = if (selected) CarColors.OnAccent else CarColors.Text,
-        fontSize = 16.sp,
+        fontSize = CarText.Small,
         fontWeight = FontWeight.Medium,
         textAlign = TextAlign.Center,
         modifier =

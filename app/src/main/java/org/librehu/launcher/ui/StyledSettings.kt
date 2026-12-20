@@ -275,7 +275,7 @@ internal fun StyledSwitch(
         LightBar({ onChange(!checked) }, checked) {
             Column(Modifier.weight(1f)) {
                 Text(title, color = BAR_TEXT, fontFamily = FactoryFont, fontSize = 24.sp)
-                if (subtitle != null) Text(subtitle, color = BAR_VALUE, fontFamily = FactoryFont, fontSize = 16.sp)
+                if (subtitle != null) Text(subtitle, color = BAR_VALUE, fontFamily = FactoryFont, fontSize = CarText.Small)
             }
             Spacer(Modifier.width(16.dp))
             Box(Modifier.size(30.dp).border(BorderStroke(2.dp, BAR_TEXT)), contentAlignment = Alignment.Center) {
@@ -286,7 +286,7 @@ internal fun StyledSwitch(
         AmbientRow({ onChange(!checked) }, checked) {
             Column(Modifier.weight(1f)) {
                 Text(title, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Light)
-                if (subtitle != null) Text(subtitle, color = Color(0xFF98A3B0), fontSize = 15.sp)
+                if (subtitle != null) Text(subtitle, color = Color(0xFF98A3B0), fontSize = CarText.Small)
             }
             Spacer(Modifier.width(16.dp))
             // ON | OFF keys like the original: both brushed, the state in force marked by a red bar under its word.
@@ -295,12 +295,12 @@ internal fun StyledSwitch(
                     val active = on == checked
                     Box(
                         Modifier
-                            .width(68.dp)
+                            .width(CAR_TARGET)
                             .height(46.dp)
                             .background(Brush.verticalGradient(0.0225f to Color(0xFF75716C), 0.4581f to Color.Black, 1f to CarColors.Accent.copy(alpha = 0.6f).compositeOverBlack())),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(stringResource(if (on) R.string.styled_on else R.string.styled_off), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Light)
+                        Text(stringResource(if (on) R.string.styled_on else R.string.styled_off), color = Color.White, fontSize = CarText.Small, fontWeight = FontWeight.Light, maxLines = 1)
                         if (active) {
                             Box(
                                 Modifier
