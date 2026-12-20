@@ -748,4 +748,9 @@
     <string name="ambient_music">Muziek</string>
     <string name="styled_on">AAN</string>
     <string name="styled_off">UIT</string>
+    <string name="volume_panel">Volume</string>
+    <string name="bar_volume_off">Verborgen</string>
+    <string name="bar_volume_pair">− en +</string>
+    <string name="bar_volume_single">Eén knop</string>
+    <string name="bar_volume_single_hint">Eén knop op de balk opent het volumepaneel (schuifregelaar, − en +)</string>
 </resources>

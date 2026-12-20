@@ -748,4 +748,9 @@
     <string name="ambient_music">音乐</string>
     <string name="styled_on">开</string>
     <string name="styled_off">关</string>
+    <string name="volume_panel">音量</string>
+    <string name="bar_volume_off">隐藏</string>
+    <string name="bar_volume_pair">− 和 +</string>
+    <string name="bar_volume_single">一个按钮</string>
+    <string name="bar_volume_single_hint">栏上的一个按钮打开音量面板（滑块、− 和 +）</string>
 </resources>

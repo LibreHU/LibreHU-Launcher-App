@@ -748,4 +748,9 @@
     <string name="ambient_music">Muzică</string>
     <string name="styled_on">DA</string>
     <string name="styled_off">NU</string>
+    <string name="volume_panel">Volum</string>
+    <string name="bar_volume_off">Ascunse</string>
+    <string name="bar_volume_pair">− și +</string>
+    <string name="bar_volume_single">Un buton</string>
+    <string name="bar_volume_single_hint">Un singur buton pe bară deschide panoul de volum (glisor, − și +)</string>
 </resources>

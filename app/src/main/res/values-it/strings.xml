@@ -748,4 +748,9 @@
     <string name="ambient_music">Musica</string>
     <string name="styled_on">SÌ</string>
     <string name="styled_off">NO</string>
+    <string name="volume_panel">Volume</string>
+    <string name="bar_volume_off">Nascosti</string>
+    <string name="bar_volume_pair">− e +</string>
+    <string name="bar_volume_single">Un pulsante</string>
+    <string name="bar_volume_single_hint">Un solo pulsante sulla barra apre il pannello del volume (cursore, − e +)</string>
 </resources>
