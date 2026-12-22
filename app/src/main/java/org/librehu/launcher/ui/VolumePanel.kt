@@ -47,7 +47,7 @@ import org.librehu.launcher.R
 /**
  * The volume panel opened by the single volume button of the rail (Settings → Customisation → Volume buttons → One
  * button): − / slider / + and the level, 76 dp keys. Closes by itself [VOLUME_PANEL_MS] after the last touch, like an
- * on-screen display while driving (`headunit-car-ux`: overlays 6 s at most), or on a touch outside / Back.
+ * on-screen display while driving (overlays: 6 s at most), or on a touch outside / Back.
  */
 @Composable
 internal fun VolumePanel(
@@ -148,5 +148,5 @@ private fun VolumeKey(
     }
 }
 
-/** `headunit-car-ux`: an on-screen display stays 6 s at most. */
+/** An on-screen display stays 6 s at most. */
 private const val VOLUME_PANEL_MS = 6_000L

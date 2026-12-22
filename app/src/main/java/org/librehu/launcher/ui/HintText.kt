@@ -42,7 +42,7 @@ import org.librehu.launcher.R
 
 /**
  * Above this many characters a setting's explanation is a paragraph (Google Design for Driving: 120 at most per text,
- * `headunit-car-ux`; audit of 05/12/2026: 61 such texts).
+ * audit of 05/12/2026: 61 such texts).
  */
 private const val HINT_MAX = 120
 
