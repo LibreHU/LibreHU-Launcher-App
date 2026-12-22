@@ -47,13 +47,13 @@ import androidx.compose.ui.unit.sp
 import org.librehu.launcher.R
 
 /**
- * Car rules shared by every screen of the launcher (audit of 05/12/2026, `headunit-car-ux`): the 76 dp touch target
+ * Car rules shared by every screen of the launcher (audit of 05/12/2026): the 76 dp touch target
  * of Google's Design for Driving, a focus ring for the steering-wheel and front keys, the selected state for TalkBack.
  */
 internal val CAR_TARGET = 76.dp
 
 /**
- * Car text sizes (audit 05/12/2026, `headunit-car-ux`): nothing under [Small] on a screen used while driving; a text
+ * Car text sizes (audit of 05/12/2026): nothing under [Small] on a screen used while driving; a text
  * that no longer fits is shortened, not made smaller.
  */
 internal object CarText {
