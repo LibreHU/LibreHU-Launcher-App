@@ -11,8 +11,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.platform.ViewConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -73,6 +77,30 @@ internal fun OverlayTheme(
 ) {
     val scheme = remember(dark, accent) { accentScheme(if (dark) darkColorScheme() else lightColorScheme(), accent, dark) }
     MaterialExpressiveTheme(colorScheme = scheme, motionScheme = MotionScheme.expressive(), typography = OverlayTypography) {
-        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 76.dp, content = content)
+        TouchTargets(76.dp, content)
     }
+}
+
+/**
+ * Touch areas of [size] around components that keep their Material size. Two settings are needed: material3 only keeps
+ * the place free around a smaller component, Compose itself decides how far a touch still reaches it (48 dp by
+ * default: a touch in the rest of that place was lost).
+ */
+@Composable
+private fun TouchTargets(
+    size: Dp,
+    content: @Composable () -> Unit,
+) {
+    val base = LocalViewConfiguration.current
+    val touch =
+        remember(base, size) {
+            object : ViewConfiguration by base {
+                override val minimumTouchTargetSize = DpSize(size, size)
+            }
+        }
+    CompositionLocalProvider(
+        LocalMinimumInteractiveComponentSize provides size,
+        LocalViewConfiguration provides touch,
+        content = content,
+    )
 }
