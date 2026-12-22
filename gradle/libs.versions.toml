@@ -2,6 +2,8 @@
 agp = "9.4.0"
 kotlin = "2.4.20"
 compose-bom = "2026.09.00"
+# Material 3 Expressive (the BOM still gives 1.4.0, where it is internal).
+material3 = "1.5.0"
 activity-compose = "1.13.0"
 lifecycle = "2.11.0"
 core-ktx = "1.19.0"
@@ -12,7 +14,7 @@ zxing-core = { group = "com.google.zxing", name = "core", version = "3.5.3" }
 usb-serial = { group = "com.github.mik3y", name = "usb-serial-for-android", version = "3.10.0" }
 compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
 compose-ui = { group = "androidx.compose.ui", name = "ui" }
-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 compose-material-icons = { group = "androidx.compose.material", name = "material-icons-extended" }
 core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "core-ktx" }
 activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity-compose" }
