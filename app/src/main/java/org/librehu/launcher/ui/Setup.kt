@@ -178,11 +178,13 @@ fun SetupScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (step != SetupStep.DONE) SettingChoice(stringResource(R.string.setup_skip_all), false, actions.finishSetup)
                 Spacer(Modifier.weight(1f))
-                if (index > 0) SettingChoice(stringResource(R.string.setup_back), false) { index-- }
+                // From the page the key was drawn for, never index++ / index--: on a late screen one key gets several taps before
+                // it is drawn again, and each of them moved one page further, past the last one (crash).
+                if (index > 0) SettingChoice(stringResource(R.string.setup_back), false) { index = step.ordinal - 1 }
                 if (step == SetupStep.DONE) {
                     SettingChoice(stringResource(R.string.setup_finish), true, actions.finishSetup)
                 } else {
-                    SettingChoice(stringResource(if (index == 0) R.string.setup_start else R.string.setup_next), true) { index++ }
+                    SettingChoice(stringResource(if (index == 0) R.string.setup_start else R.string.setup_next), true) { index = step.ordinal + 1 }
                 }
             }
         }
