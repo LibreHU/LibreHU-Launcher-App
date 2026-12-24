@@ -20,6 +20,8 @@ object RootManager {
     private val MANAGERS =
         listOf(
             Triple("com.rifsxd.ksunext", "KernelSU Next", Kind.ALLOWLIST),
+            // LibreHU's 32-bit build (AC8227L units: the official app is 64-bit only)
+            Triple("org.librehu.ksunext", "KernelSU Next", Kind.ALLOWLIST),
             Triple("me.weishu.kernelsu", "KernelSU", Kind.ALLOWLIST),
             Triple("me.bmax.apatch", "APatch", Kind.ALLOWLIST),
             Triple("com.topjohnwu.magisk", "Magisk", Kind.PROMPT),
