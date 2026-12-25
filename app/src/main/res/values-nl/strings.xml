@@ -754,4 +754,9 @@
     <string name="bar_volume_single">Eén knop</string>
     <string name="bar_volume_single_hint">Eén knop op de balk opent het volumepaneel (schuifregelaar, − en +)</string>
     <string name="more_info">Meer info</string>
+    <string name="aa_turn_lock_screen">Aanwijzingen ook op het vergrendelscherm</string>
+    <string name="aa_turn_lock_screen_hint">Ook over de screensaver</string>
+    <string name="aa_turn_lock_permission">Nog niet actief. Zet ‘%1$s’ aan in de toegankelijkheidsinstellingen van Android.</string>
+    <string name="aa_turn_lock_service">LibreHU-aanwijzingen op het vergrendelscherm</string>
+    <string name="aa_turn_lock_service_description">Toont elke Android Auto-aanwijzing een paar seconden over het vergrendelscherm. Deze service leest het scherm niet en ontvangt geen gebeurtenissen van apps.</string>
 </resources>

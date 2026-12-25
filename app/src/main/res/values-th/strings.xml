@@ -754,4 +754,9 @@
     <string name="bar_volume_single">ปุ่มเดียว</string>
     <string name="bar_volume_single_hint">ปุ่มเดียวบนแถบเปิดแผงระดับเสียง (แถบเลื่อน, − และ +)</string>
     <string name="more_info">ข้อมูลเพิ่มเติม</string>
+    <string name="aa_turn_lock_screen">คำแนะนำเส้นทางบนหน้าจอล็อกด้วย</string>
+    <string name="aa_turn_lock_screen_hint">แสดงเหนือภาพพักหน้าจอด้วย</string>
+    <string name="aa_turn_lock_permission">ยังไม่ทำงาน เปิด “%1$s” ในการตั้งค่าการช่วยเหลือพิเศษของ Android</string>
+    <string name="aa_turn_lock_service">คำแนะนำเส้นทาง LibreHU บนหน้าจอล็อก</string>
+    <string name="aa_turn_lock_service_description">แสดงคำแนะนำเส้นทางของ Android Auto แต่ละครั้งสองสามวินาทีเหนือหน้าจอล็อก บริการนี้ไม่อ่านหน้าจอและไม่รับเหตุการณ์จากแอป</string>
 </resources>

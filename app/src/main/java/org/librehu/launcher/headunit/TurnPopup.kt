@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.provider.Settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,7 +21,9 @@ import org.librehu.launcher.system.Su
 import org.librehu.launcher.ui.CarColors
 import org.librehu.launcher.ui.OverlayTheme
 import org.librehu.launcher.ui.OverlayWindow
+import org.librehu.launcher.ui.PanelLayer
 import org.librehu.launcher.ui.TurnCard
+import kotlin.concurrent.thread
 
 /**
  * Android Auto's directions in a popup over the other screens (FM, music, home…): each new direction, then once more
@@ -28,11 +31,18 @@ import org.librehu.launcher.ui.TurnCard
  * already: Open Headunit LibreHU says with each NAVIGATION_UPDATE whether its projection is in front
  * ([AaManeuver.projectionOnScreen]). A touch on it brings Android Auto to the front, a touch elsewhere closes it. Switched in Settings → Look
  * ([org.librehu.launcher.data.ThemeSettings.aaTurnPopup]); drawn as an overlay window, which needs the
- * SYSTEM_ALERT_WINDOW app-op: granted by root (`appops set`) or by the user in Android's settings.
+ * SYSTEM_ALERT_WINDOW app-op: granted by root (`appops set`) or by the user in Android's settings. Over the lock screen
+ * and the screen saver too, with the window layer of [PanelLayer].
  */
 object TurnPopup {
     private const val SHOW_MS = 6_000L
     private const val REMIND_METERS = 200
+
+    /**
+     * The LibreHU ROM, then LibreHU-service (3 minutes after the start), write Android's list of accessibility services
+     * too: this app comes after them.
+     */
+    private const val LOCK_SCREEN_DELAY_MS = 4 * 60_000L
 
     private val main = Handler(Looper.getMainLooper())
     private var started = false
@@ -46,10 +56,19 @@ object TurnPopup {
         if (started) return
         started = true
         val app = context.applicationContext
-        if (ThemeStore.get(app).settings.value.aaTurnPopup) ensurePermission(app, ask = false)
+        if (ThemeStore.get(app).settings.value.aaTurnPopup) {
+            ensurePermission(app, ask = false)
+            main.postDelayed({ reachLockScreen(app) }, (LOCK_SCREEN_DELAY_MS - SystemClock.elapsedRealtime()).coerceAtLeast(0))
+        }
         CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
             AndroidAutoLink.maneuver.collect { onManeuver(app, it) }
         }
+    }
+
+    /** Over the lock screen too (option, on by default): with root, nothing to allow by hand. */
+    private fun reachLockScreen(app: Context) {
+        val s = ThemeStore.get(app).settings.value
+        if (s.aaTurnPopup && s.aaTurnLockScreen) thread(name = "panel-layer") { PanelLayer.enableWithRoot(app) }
     }
 
     private fun onManeuver(
@@ -80,7 +99,7 @@ object TurnPopup {
         }
         // The distance of a popup on screen follows the updates.
         if (window?.visible == true) shown = m
-        if (show && ThemeStore.get(context).settings.value.aaTurnPopup && canDraw(context)) show(context, m)
+        if (show && ThemeStore.get(context).settings.value.aaTurnPopup && PanelLayer.canShow(context)) show(context, m)
     }
 
     private fun show(
@@ -128,7 +147,7 @@ object TurnPopup {
                     p.inputStream.readBytes()
                     p.waitFor() == 0
                 }.getOrDefault(false)
-            if ((!granted || !canDraw(app)) && ask) {
+            if ((!granted || !canDraw(app)) && ask && !PanelLayer.canShow(app)) {
                 main.post {
                     runCatching {
                         app.startActivity(

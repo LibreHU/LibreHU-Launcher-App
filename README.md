@@ -27,6 +27,10 @@ Google ni Android Auto, et sans aucun de leurs éléments graphiques.
   `NAVIGATION_UPDATE`, extra `org.librehu.projection_on_screen`) ; toucher = afficher Android Auto, toucher ailleurs =
   fermer. Fenêtre de superposition Material 3 Expressive (`headunit/TurnPopup.kt`, `ui/TurnCard.kt`) : permission accordée par le root (`appops set … SYSTEM_ALERT_WINDOW allow`)
   ou, sinon, demandée à l'activation.
+  **Aussi sur l'écran verrouillé** et par-dessus l'économiseur d'écran (option sous la précédente, active par défaut) :
+  Android cache les fenêtres « par-dessus les autres applis » derrière l'écran verrouillé ; le popup prend alors la couche
+  d'un service d'accessibilité (`ui/PanelLayer.kt`), qui ne lit pas l'écran et ne reçoit aucun évènement. Activé par la ROM
+  LibreHU au démarrage, sinon par le root, sinon à la main (bouton « Autoriser » sous l'option).
   Réglages d'Android Auto : LibreHU-service, onglet Android Auto.
 - **Toutes les applis** : grille ; appui long pour épingler, retirer ou réordonner dans le rail.
 - **Pneus (TPMS)** : interrupteur **TPMS activé / désactivé** en tête de l'écran Pneus (désactivé : aucun

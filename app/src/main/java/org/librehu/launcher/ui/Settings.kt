@@ -1,6 +1,7 @@
 package org.librehu.launcher.ui
 
 import android.Manifest
+import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -50,6 +51,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -64,7 +66,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.librehu.launcher.R
 import org.librehu.launcher.data.DrawerSort
 import org.librehu.launcher.data.LauncherApp
@@ -370,6 +374,7 @@ fun LookSettings(
             actions.setTheme { it.copy(aaTurnPopup = on) }
             if (on) org.librehu.launcher.headunit.TurnPopup.ensurePermission(popupContext, ask = true)
         }
+        if (s.aaTurnPopup) TurnLockScreenSwitch(s.aaTurnLockScreen) { on -> actions.setTheme { it.copy(aaTurnLockScreen = on) } }
         AaLowLatencySwitch()
 
         SettingSection(stringResource(R.string.drawer_title))
@@ -1100,6 +1105,37 @@ fun <T> SettingChoices(
 ) {
     FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         for ((value, label) in options) SettingChoice(label, value == selected) { onSelect(value) }
+    }
+}
+
+/** Directions' popup over the lock screen too ([PanelLayer]). */
+@Composable
+private fun TurnLockScreenSwitch(
+    on: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val connected by PanelLayer.connected.collectAsStateWithLifecycle()
+
+    /** With root at once; else Android's accessibility settings, when the user asked for them. */
+    fun enable(openSettings: Boolean) {
+        scope.launch {
+            if (withContext(Dispatchers.IO) { PanelLayer.enableWithRoot(context) } || !openSettings) return@launch
+            runCatching {
+                context.startActivity(
+                    Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                )
+            }
+        }
+    }
+    SettingSwitch(stringResource(R.string.aa_turn_lock_screen), stringResource(R.string.aa_turn_lock_screen_hint), on) {
+        onChange(it)
+        if (it) enable(openSettings = false)
+    }
+    if (on && !connected) {
+        SettingHint(stringResource(R.string.aa_turn_lock_permission, stringResource(R.string.aa_turn_lock_service)))
+        SettingChoice(stringResource(R.string.setup_bridge_allow), true) { enable(openSettings = true) }
     }
 }
 
