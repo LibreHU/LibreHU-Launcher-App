@@ -754,4 +754,9 @@
     <string name="bar_volume_single">Satu tombol</string>
     <string name="bar_volume_single_hint">Satu tombol di bilah membuka panel volume (penggeser, − dan +)</string>
     <string name="more_info">Info selengkapnya</string>
+    <string name="aa_turn_lock_screen">Petunjuk arah juga di layar kunci</string>
+    <string name="aa_turn_lock_screen_hint">Juga di atas screensaver</string>
+    <string name="aa_turn_lock_permission">Belum aktif. Aktifkan “%1$s” di setelan aksesibilitas Android.</string>
+    <string name="aa_turn_lock_service">Petunjuk arah LibreHU di layar kunci</string>
+    <string name="aa_turn_lock_service_description">Menampilkan setiap petunjuk arah Android Auto beberapa detik di atas layar kunci. Layanan ini tidak membaca layar dan tidak menerima peristiwa dari aplikasi.</string>
 </resources>

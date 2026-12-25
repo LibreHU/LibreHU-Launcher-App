@@ -754,4 +754,9 @@
     <string name="bar_volume_single">Jedno tlačítko</string>
     <string name="bar_volume_single_hint">Jedno tlačítko na liště otevře panel hlasitosti (posuvník, − a +)</string>
     <string name="more_info">Více informací</string>
+    <string name="aa_turn_lock_screen">Pokyny také na zamykací obrazovce</string>
+    <string name="aa_turn_lock_screen_hint">I přes spořič obrazovky</string>
+    <string name="aa_turn_lock_permission">Zatím neaktivní. Zapněte „%1$s“ v nastavení usnadnění přístupu Androidu.</string>
+    <string name="aa_turn_lock_service">Pokyny LibreHU na zamykací obrazovce</string>
+    <string name="aa_turn_lock_service_description">Zobrazuje každý pokyn Android Auto na několik sekund přes zamykací obrazovku. Tato služba nečte obrazovku a nedostává žádné události z aplikací.</string>
 </resources>

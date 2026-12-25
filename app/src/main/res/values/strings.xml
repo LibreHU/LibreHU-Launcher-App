@@ -755,4 +755,9 @@
     <string name="bar_volume_single">One button</string>
     <string name="bar_volume_single_hint">One button on the rail opens the volume panel (slider, − and +)</string>
     <string name="more_info">More info</string>
+    <string name="aa_turn_lock_screen">Directions on the lock screen too</string>
+    <string name="aa_turn_lock_screen_hint">Over the screen saver as well</string>
+    <string name="aa_turn_lock_permission">Not active yet. Turn on “%1$s” in Android\'s accessibility settings.</string>
+    <string name="aa_turn_lock_service">LibreHU directions on the lock screen</string>
+    <string name="aa_turn_lock_service_description">Shows each Android Auto direction over the lock screen for a few seconds. This service does not read the screen and receives no event from the apps.</string>
 </resources>

@@ -23,7 +23,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import kotlin.math.abs
 
 /**
- * A Compose panel over every app (TYPE_APPLICATION_OVERLAY: "display over other apps"), at the top centre of the
+ * A Compose panel over every app, the lock screen included when Android lets it ([PanelLayer]), at the top centre of the
  * screen unless [show] places it elsewhere. It never takes the focus. Main thread only.
  *
  * The window stays attached once shown, without a surface while hidden (its root view is GONE): the first composition
@@ -39,8 +39,11 @@ internal class OverlayWindow(
     private val onOutside: (() -> Unit)? = null,
     private val content: @Composable () -> Unit,
 ) {
-    private val wm = context.getSystemService(WindowManager::class.java)
     private var root: Root? = null
+
+    /** Layer that holds [root]. */
+    private var layer: PanelLayer.Layer? = null
+    private val onLayer = { moved() }
 
     var visible = false
         private set
@@ -69,21 +72,46 @@ internal class OverlayWindow(
     }
 
     fun close() {
+        PanelLayer.forget(onLayer)
+        drop()
+    }
+
+    /** Removes the window: the type of a window cannot change. */
+    private fun drop() {
         hide()
         root?.let {
-            runCatching { wm.removeView(it) }
+            runCatching { layer?.windows?.removeView(it) }
             it.lifecycle.currentState = Lifecycle.State.DESTROYED
         }
         root = null
+        layer = null
+    }
+
+    /** Another layer: a panel on screen is shown again there at once, at the same place; a hidden one at its next use. */
+    private fun moved() {
+        val from = layer ?: return
+        if (from === PanelLayer.current(context)) return
+        val shown = visible
+        val at = root?.layoutParams as? WindowManager.LayoutParams
+        drop()
+        if (shown) {
+            show {
+                x = at?.x ?: 0
+                y = at?.y ?: 0
+            }
+        }
     }
 
     private fun attach(place: WindowManager.LayoutParams.() -> Unit): Root? {
+        val wanted = PanelLayer.current(context)
+        if (!visible && layer !== wanted) drop()
+        val used = layer ?: wanted
         val lp =
             WindowManager
                 .LayoutParams(
                     WindowManager.LayoutParams.WRAP_CONTENT,
                     WindowManager.LayoutParams.WRAP_CONTENT,
-                    WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                    used.type,
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                         WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED or
                         (if (onOutside != null) WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH else 0),
@@ -96,18 +124,22 @@ internal class OverlayWindow(
                 }
         root?.let {
             val now = it.layoutParams as WindowManager.LayoutParams
-            if (now.copyFrom(lp) != 0) wm.updateViewLayout(it, now)
+            if (now.copyFrom(lp) != 0) used.windows.updateViewLayout(it, now)
             return it
         }
         val r = Root()
         return try {
-            wm.addView(r, lp)
+            used.windows.addView(r, lp)
             root = r
+            layer = used
+            PanelLayer.follow(onLayer)
             r
         } catch (e: RuntimeException) {
             Log.w("LibreHU", "$name: ${e.message}")
             r.lifecycle.currentState = Lifecycle.State.DESTROYED
-            null
+            PanelLayer.refused(used)
+            // Refused by the layer above the lock screen: the usual one.
+            if (PanelLayer.current(context) !== used) attach(place) else null
         }
     }
 
@@ -172,7 +204,7 @@ internal class OverlayWindow(
                 val side = ((screen.widthPixels - width) / 2).coerceAtLeast(0)
                 lp.x = (fromX + dx).coerceIn(-side, side)
                 lp.y = (fromY + dy).coerceIn(0, (screen.heightPixels - height).coerceAtLeast(0))
-                wm.updateViewLayout(this, lp)
+                layer?.windows?.updateViewLayout(this, lp)
             }
             return dragging
         }

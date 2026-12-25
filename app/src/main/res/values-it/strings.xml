@@ -754,4 +754,9 @@
     <string name="bar_volume_single">Un pulsante</string>
     <string name="bar_volume_single_hint">Un solo pulsante sulla barra apre il pannello del volume (cursore, − e +)</string>
     <string name="more_info">Altre info</string>
+    <string name="aa_turn_lock_screen">Indicazioni anche nella schermata di blocco</string>
+    <string name="aa_turn_lock_screen_hint">Anche sopra il salvaschermo</string>
+    <string name="aa_turn_lock_permission">Non ancora attivo. Attiva «%1$s» nelle impostazioni di accessibilità di Android.</string>
+    <string name="aa_turn_lock_service">Indicazioni LibreHU nella schermata di blocco</string>
+    <string name="aa_turn_lock_service_description">Mostra ogni indicazione di Android Auto per qualche secondo sopra la schermata di blocco. Questo servizio non legge lo schermo e non riceve eventi dalle app.</string>
 </resources>

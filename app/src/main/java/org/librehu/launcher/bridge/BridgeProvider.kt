@@ -31,9 +31,11 @@ import org.librehu.launcher.tpms.CarInvert
 import org.librehu.launcher.tpms.TpmsManager
 import org.librehu.launcher.tpms.TpmsSettings
 import org.librehu.launcher.ui.Accent
+import org.librehu.launcher.ui.PanelLayer
 import org.librehu.launcher.ui.ThemeStyle
 import org.librehu.launcher.weather.WeatherRepo
 import org.librehu.launcher.weather.WeatherSettings
+import kotlin.concurrent.thread
 
 /**
  * Every setting of the launcher for LibreHU's phone app (through LibreHU-service's bridge, [BridgeKitProvider]):
@@ -191,6 +193,12 @@ class BridgeProvider : BridgeKitProvider() {
             switch("volume", s(R.string.bar_volume), t.showVolume, s(R.string.bar_volume_hint)) { v -> store.update { it.copy(showVolume = v) } }
             switch("aa_live_video", s(R.string.aa_live_video), t.aaLiveVideo, s(R.string.aa_live_video_hint)) { v -> store.update { it.copy(aaLiveVideo = v) } }
             switch("aa_turn_popup", s(R.string.aa_turn_popup), t.aaTurnPopup, s(R.string.aa_turn_popup_hint)) { v -> store.update { it.copy(aaTurnPopup = v) } }
+            if (t.aaTurnPopup) {
+                switch("aa_turn_lock_screen", s(R.string.aa_turn_lock_screen), t.aaTurnLockScreen, s(R.string.aa_turn_lock_screen_hint)) { v ->
+                    store.update { it.copy(aaTurnLockScreen = v) }
+                    if (v) thread(name = "panel-layer") { PanelLayer.enableWithRoot(c) }
+                }
+            }
         }
     }
 
