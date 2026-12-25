@@ -754,4 +754,9 @@
     <string name="bar_volume_single">Tek düğme</string>
     <string name="bar_volume_single_hint">Çubuktaki tek düğme ses panelini açar (kaydırıcı, − ve +)</string>
     <string name="more_info">Daha fazla bilgi</string>
+    <string name="aa_turn_lock_screen">Yönlendirmeler kilit ekranında da</string>
+    <string name="aa_turn_lock_screen_hint">Ekran koruyucunun üzerinde de</string>
+    <string name="aa_turn_lock_permission">Henüz etkin değil. Android erişilebilirlik ayarlarında “%1$s” hizmetini açın.</string>
+    <string name="aa_turn_lock_service">Kilit ekranında LibreHU yönlendirmeleri</string>
+    <string name="aa_turn_lock_service_description">Her Android Auto yönlendirmesini birkaç saniye kilit ekranının üzerinde gösterir. Bu hizmet ekranı okumaz ve uygulamalardan olay almaz.</string>
 </resources>

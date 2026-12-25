@@ -754,4 +754,9 @@
     <string name="bar_volume_single">Un buton</string>
     <string name="bar_volume_single_hint">Un singur buton pe bară deschide panoul de volum (glisor, − și +)</string>
     <string name="more_info">Mai multe informații</string>
+    <string name="aa_turn_lock_screen">Indicații și pe ecranul de blocare</string>
+    <string name="aa_turn_lock_screen_hint">Și peste economizorul de ecran</string>
+    <string name="aa_turn_lock_permission">Încă nu este activ. Activați „%1$s” în setările de accesibilitate Android.</string>
+    <string name="aa_turn_lock_service">Indicațiile LibreHU pe ecranul de blocare</string>
+    <string name="aa_turn_lock_service_description">Afișează fiecare indicație Android Auto câteva secunde peste ecranul de blocare. Acest serviciu nu citește ecranul și nu primește evenimente de la aplicații.</string>
 </resources>

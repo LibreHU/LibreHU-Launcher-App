@@ -754,4 +754,9 @@
     <string name="bar_volume_single">一個按鈕</string>
     <string name="bar_volume_single_hint">列上的一個按鈕開啟音量面板（滑桿、− 和 +）</string>
     <string name="more_info">更多資訊</string>
+    <string name="aa_turn_lock_screen">鎖定畫面上也顯示導航指示</string>
+    <string name="aa_turn_lock_screen_hint">也會顯示在螢幕保護程式上方</string>
+    <string name="aa_turn_lock_permission">尚未啟用。請在 Android 無障礙設定中開啟「%1$s」。</string>
+    <string name="aa_turn_lock_service">鎖定畫面上的 LibreHU 導航指示</string>
+    <string name="aa_turn_lock_service_description">在鎖定畫面上方顯示 Android Auto 的每個指示，持續幾秒。此服務不會讀取畫面內容，也不會接收應用程式事件。</string>
 </resources>

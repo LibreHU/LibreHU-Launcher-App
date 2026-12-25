@@ -754,4 +754,9 @@
     <string name="bar_volume_single">Одна кнопка</string>
     <string name="bar_volume_single_hint">Одна кнопка на панелі відкриває вікно гучності (повзунок, − і +)</string>
     <string name="more_info">Докладніше</string>
+    <string name="aa_turn_lock_screen">Підказки також на екрані блокування</string>
+    <string name="aa_turn_lock_screen_hint">Також поверх заставки</string>
+    <string name="aa_turn_lock_permission">Ще не працює. Увімкніть «%1$s» у налаштуваннях спеціальних можливостей Android.</string>
+    <string name="aa_turn_lock_service">Підказки LibreHU на екрані блокування</string>
+    <string name="aa_turn_lock_service_description">Показує кожну підказку Android Auto кілька секунд поверх екрана блокування. Ця служба не читає екран і не отримує подій від застосунків.</string>
 </resources>

@@ -754,4 +754,9 @@
     <string name="bar_volume_single">Um botão</string>
     <string name="bar_volume_single_hint">Um único botão na barra abre o painel de volume (controle deslizante, − e +)</string>
     <string name="more_info">Mais informações</string>
+    <string name="aa_turn_lock_screen">Instruções também na tela de bloqueio</string>
+    <string name="aa_turn_lock_screen_hint">Também sobre o protetor de tela</string>
+    <string name="aa_turn_lock_permission">Ainda não está ativo. Ative “%1$s” nas configurações de acessibilidade do Android.</string>
+    <string name="aa_turn_lock_service">Instruções do LibreHU na tela de bloqueio</string>
+    <string name="aa_turn_lock_service_description">Mostra cada instrução do Android Auto por alguns segundos sobre a tela de bloqueio. Este serviço não lê a tela e não recebe eventos dos apps.</string>
 </resources>

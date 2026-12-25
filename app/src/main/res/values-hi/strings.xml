@@ -754,4 +754,9 @@
     <string name="bar_volume_single">एक बटन</string>
     <string name="bar_volume_single_hint">बार पर एक बटन वॉल्यूम पैनल खोलता है (स्लाइडर, − और +)</string>
     <string name="more_info">अधिक जानकारी</string>
+    <string name="aa_turn_lock_screen">लॉक स्क्रीन पर भी निर्देश</string>
+    <string name="aa_turn_lock_screen_hint">स्क्रीन सेवर के ऊपर भी</string>
+    <string name="aa_turn_lock_permission">अभी सक्रिय नहीं है। Android की सुलभता सेटिंग में “%1$s” चालू करें।</string>
+    <string name="aa_turn_lock_service">लॉक स्क्रीन पर LibreHU निर्देश</string>
+    <string name="aa_turn_lock_service_description">Android Auto का हर निर्देश कुछ सेकंड लॉक स्क्रीन के ऊपर दिखाता है। यह सेवा स्क्रीन नहीं पढ़ती और ऐप से कोई इवेंट नहीं लेती।</string>
 </resources>

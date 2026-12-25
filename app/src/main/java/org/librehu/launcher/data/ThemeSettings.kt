@@ -161,6 +161,8 @@ data class ThemeSettings(
     val aaLiveVideo: Boolean = false,
     /** Popup of each Android Auto direction over the other screens (not over Android Auto itself). */
     val aaTurnPopup: Boolean = true,
+    /** The popup over the lock screen and the screen saver too ([org.librehu.launcher.ui.PanelLayer]). */
+    val aaTurnLockScreen: Boolean = true,
     val onlineSource: OnlineSource = OnlineSource.BING,
     /** Bing market, e.g. fr-FR; "auto" = the language of the device. */
     val bingMarket: String = "auto",
@@ -234,6 +236,7 @@ class ThemeStore private constructor(
             .putBoolean("themed_icons", s.themedIcons)
             .putBoolean("aa_live_video", s.aaLiveVideo)
             .putBoolean("aa_turn_popup", s.aaTurnPopup)
+            .putBoolean("aa_turn_lock_screen", s.aaTurnLockScreen)
             .putString("online_source", s.onlineSource.name)
             .putString("bing_market", s.bingMarket)
             .putString("online_refresh", s.onlineRefresh.name)
@@ -465,6 +468,7 @@ class ThemeStore private constructor(
             themedIcons = prefs.getBoolean("themed_icons", true),
             aaLiveVideo = prefs.getBoolean("aa_live_video", false),
             aaTurnPopup = prefs.getBoolean("aa_turn_popup", true),
+            aaTurnLockScreen = prefs.getBoolean("aa_turn_lock_screen", true),
             onlineSource = runCatching { OnlineSource.valueOf(prefs.getString("online_source", null)!!) }.getOrDefault(OnlineSource.BING),
             bingMarket = prefs.getString("bing_market", "auto") ?: "auto",
             onlineRefresh = runCatching { OnlineRefresh.valueOf(prefs.getString("online_refresh", null)!!) }.getOrDefault(OnlineRefresh.DAILY),
